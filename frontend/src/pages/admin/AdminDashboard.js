@@ -258,6 +258,9 @@ function AdminDashboard() {
           <Link to="/admin/products" className="flex items-center gap-3 px-4 py-3 text-green-600 hover:bg-green-50 rounded-xl" data-testid="nav-products">
             <Package size={20} /> Products
           </Link>
+          <Link to="/admin/concerns" className="flex items-center gap-3 px-4 py-3 text-pink-600 hover:bg-pink-50 rounded-xl" data-testid="nav-concerns">
+            <Sparkles size={20} /> Concerns &amp; Categories
+          </Link>
           <Link to="/admin/retention" className="flex items-center gap-3 px-4 py-3 text-cyan-600 hover:bg-cyan-50 rounded-xl" data-testid="nav-retention">
             <Phone size={20} /> Retention
           </Link>

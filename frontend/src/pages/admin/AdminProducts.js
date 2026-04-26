@@ -113,6 +113,8 @@ function AdminProducts() {
   const [editCombo, setEditCombo] = useState(null);
   const [newCoupon, setNewCoupon] = useState({ code: '', discount_type: 'percentage', discount_value: 10, min_order_amount: 0, max_uses: 100, expiry_days: 30 });
   const [editSettings, setEditSettings] = useState(null);
+  const [concerns, setConcerns] = useState([]);
+  const [categories, setCategories] = useState([]);
   const adminToken = sessionStorage.getItem('adminToken');
 
   const headers = { 'X-Admin-Token': adminToken };
@@ -120,16 +122,20 @@ function AdminProducts() {
   const fetchAll = async () => {
     setLoading(true);
     try {
-      const [p, c, cp, s] = await Promise.all([
+      const [p, c, cp, s, cn, ct] = await Promise.all([
         axios.get(`${API}/products?active_only=false`, { headers }),
         axios.get(`${API}/combos?active_only=false`, { headers }),
         axios.get(`${API}/admin/coupons`, { headers }),
-        axios.get(`${API}/site-settings`)
+        axios.get(`${API}/site-settings`),
+        axios.get(`${API}/concerns`),
+        axios.get(`${API}/categories`),
       ]);
       setProducts(p.data);
       setCombos(c.data);
       setCoupons(cp.data);
       setSettings(s.data);
+      setConcerns(cn.data || []);
+      setCategories(ct.data || []);
     } catch (err) { console.error(err); }
     setLoading(false);
   };
@@ -264,6 +270,54 @@ function AdminProducts() {
                   <div><label className="text-xs font-semibold text-gray-500">Tagline</label><input value={editProduct.tagline || ''} onChange={e => setEditProduct({...editProduct, tagline: e.target.value})} className="w-full px-3 py-2 border rounded-lg text-sm" /></div>
                   <div><label className="text-xs font-semibold text-gray-500">Description</label><textarea value={editProduct.description || ''} onChange={e => setEditProduct({...editProduct, description: e.target.value})} className="w-full px-3 py-2 border rounded-lg text-sm" rows={3} /></div>
                   <ImageManager images={editProduct.images || []} onChange={(imgs) => setEditProduct({...editProduct, images: imgs})} label="Product Images" headers={headers} />
+
+                  {/* Category + Concerns assignment */}
+                  <div className="rounded-xl border border-pink-100 bg-pink-50/40 p-3 space-y-3">
+                    <div className="flex items-center gap-2">
+                      <Tag size={14} className="text-pink-700" />
+                      <span className="text-xs font-bold text-pink-900 tracking-wide">CATEGORY &amp; CONCERNS</span>
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-gray-500 mb-1 block">Category</label>
+                      <select
+                        value={editProduct.category || ''}
+                        onChange={e => setEditProduct({ ...editProduct, category: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-lg text-sm bg-white"
+                        data-testid="edit-product-category"
+                      >
+                        <option value="">— Select category —</option>
+                        {categories.map(c => (
+                          <option key={c.slug} value={c.slug}>{c.icon} {c.name} ({c.group})</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-gray-500 mb-1 block">Skin Concerns (multi-select)</label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {concerns.map(cn => {
+                          const selected = (editProduct.concerns || []).includes(cn.slug);
+                          return (
+                            <button
+                              key={cn.slug}
+                              type="button"
+                              onClick={() => {
+                                const cur = editProduct.concerns || [];
+                                const next = selected ? cur.filter(s => s !== cn.slug) : [...cur, cn.slug];
+                                setEditProduct({ ...editProduct, concerns: next });
+                              }}
+                              className={`text-xs font-bold px-2.5 py-1.5 rounded-full border transition-all ${selected ? 'bg-green-600 text-white border-green-600' : 'bg-white text-gray-700 border-gray-200 hover:border-green-400'}`}
+                              data-testid={`edit-product-concern-${cn.slug}`}
+                            >
+                              {cn.icon} {cn.name}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {(!editProduct.concerns || editProduct.concerns.length === 0) && (
+                        <p className="text-[11px] text-amber-700 mt-1.5">⚠️ No concerns selected — this product won't appear on any concern page.</p>
+                      )}
+                    </div>
+                  </div>
 
                   {/* TBL / Preorder Controls */}
                   <div className="rounded-xl border border-purple-100 bg-purple-50/40 p-3">

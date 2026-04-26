@@ -58,6 +58,7 @@ class ProductUpdate(BaseModel):
     is_active: Optional[bool] = None
     sort_order: Optional[int] = None
     category: Optional[str] = None
+    concerns: Optional[List[str]] = None
     # TBL / Preorder
     is_to_be_launched: Optional[bool] = None
     launch_date: Optional[str] = None  # ISO date string
@@ -70,6 +71,7 @@ class ProductCreate(BaseModel):
     tagline: str = ""
     description: str = ""
     category: str = "skincare"
+    concerns: List[str] = []
     key_ingredients: str = ""
     ingredients_full: str = ""
     benefits: List[str] = []

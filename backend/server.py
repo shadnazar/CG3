@@ -33,6 +33,7 @@ from services.delhivery_service import init_delhivery_service
 from services.landing_page_service import LandingPageService
 from routes import landing_pages as landing_page_routes
 from routes import products as product_routes
+from routes import concerns as concerns_routes
 
 
 ROOT_DIR = Path(__file__).parent
@@ -63,6 +64,9 @@ customer_service = CustomerService(db)
 
 # Initialize product routes
 product_routes.set_db(db)
+
+# Initialize concerns + categories routes
+concerns_routes.set_db(db)
 
 # Initialize admin routes with database
 admin_routes.set_db(db)
@@ -1224,6 +1228,9 @@ landing_page_routes.set_employee_sessions(employee_sessions)
 # Share sessions with product routes
 product_routes.set_admin_sessions(admin_sessions)
 product_routes.set_employee_sessions(employee_sessions)
+
+# Share admin_sessions with concerns/categories routes
+concerns_routes.set_admin_sessions(admin_sessions)
 
 # Share admin_sessions with consultation routes for token verification
 consultation_routes.set_admin_sessions(admin_sessions)
@@ -2719,6 +2726,7 @@ app.include_router(i18n_routes.router, prefix="/api")
 app.include_router(consultation_routes.router, prefix="/api")
 app.include_router(landing_page_routes.router, prefix="/api")
 app.include_router(product_routes.router, prefix="/api")
+app.include_router(concerns_routes.router, prefix="/api")
 
 app.add_middleware(
     CORSMiddleware,
@@ -2746,6 +2754,11 @@ async def startup_seed():
         await run_all_migrations(db)
     except Exception as e:
         logging.error(f"Failed to run migrations: {e}", exc_info=True)
+    try:
+        from concerns_seed import run_concerns_seed
+        await run_concerns_seed(db)
+    except Exception as e:
+        logging.error(f"Failed to seed concerns: {e}", exc_info=True)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():

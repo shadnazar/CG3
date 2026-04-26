@@ -1,73 +1,58 @@
 # Celesta Glow PRD
 
-## Latest Update: April 26, 2026
+## Latest Update: April 26, 2026 (Niche/Concern-based revamp)
 
-### Premium Combo Deal Redesign + Cart Sound + Shop Polish (Apr 26)
-- **Complete Anti-Aging Kit** redesigned with luxurious dark gradient card on both Homepage and Shop page:
-  - Dark layered backdrop (emerald-900 + amber radial accents)
-  - "BEST SELLER · LIMITED STOCK" pulsing status bar
-  - Save badge + −% OFF chip overlays
-  - "WHAT'S INSIDE" eyebrow with product mini-tiles
-  - Big bold price + "₹/day for 60 days" framing
-  - Gold "ADD COMPLETE KIT" CTA with shadow + arrow animation
-  - Trust footer (Free shipping · 30-day return · COD)
-- **Shop Page** fully redesigned:
-  - Polished hero: "CURATED COLLECTION" eyebrow, italic accent on brand name, top-right trust mini-icons
-  - Filter chips: All / Bestsellers / New Launch / Coming Soon (pill toggles)
-  - Improved product card grid (5-col xl, 4-col lg, hover-lift)
-  - More Combo Deals section: image-first cards with badges + savings highlight
-  - Stable per-product social-proof counts (`useMemo`, no jumping on filter change)
-- **Cart Sound** added globally (`/utils/cartSound.js`):
-  - 2-tone chime (G5 → C6) via Web Audio API — no audio asset bundled
-  - Plays on every `addToCart()` and `addComboToCart()` call (products, combos, preorders)
-  - Plays from Homepage, ShopPage, ProductDetailPage, CheckoutPage tier upgrades
-  - Auto-resumes suspended AudioContext (browser autoplay policy)
-  - User-toggleable via `localStorage.cg_sound_enabled`
+### Brand colour normalisation (matches celestaglow.com)
+- Brand green is `#22c55e` (Tailwind `green-500`); globally swapped from the old `emerald-*` family. Logo, hero, ribbons, CTAs, panels, badges and chips now match the live site exactly.
 
-### Header & Layout Cleanup (Apr 26)
-- **Desktop logo** now single-line: `CELESTA` (black) + `GLOW` (emerald-700)
-- **Hero Carousel** banners: removed all overlay text/CTA — image-only, full slide is clickable Link to /shop
-- **Homepage feature image** (right side, lg+): removed "Complete Skin Renewal System" / "Discover the Range" overlay; image now in clean rounded card with shadow + ring
-- **Footer** address layout reverted: address sits under "Sold & Marketed By:" heading
-- Fixed global `:where(h1-h6)` rule — no longer hard-codes dark color, lets utility classes win on dark backgrounds
+### Niche / Problem-based skincare restructure
+- **Backend** (`/app/backend/concerns_seed.py`, `/app/backend/routes/concerns.py`):
+  - 8 skin **concerns** seeded: Anti-Aging, Acne & Blemishes, Pigmentation, Dullness, Dark Circles, Dryness, Oily Skin, Sensitive Skin (each with accent color, image, tagline, description).
+  - 6 **categories** seeded: Cleansers, Serums, Moisturizers & Creams, Sunscreens, Eye Care, Cosmetics & Makeup (group: skincare/cosmetics).
+  - 8 new sample products added with Unsplash images: Vitamin C Glow Serum, Acne Control Spot Gel, Hydra-Boost Toner, Niacinamide Pore Serum, Daily Moisturizer, Lip & Cheek Tint, Tinted Lip Balm SPF 15, Brow Definer Pencil.
+  - Existing 5 products backfilled with `concerns[]` arrays.
+  - Public API: `GET /api/concerns`, `GET /api/concerns/:slug`, `GET /api/categories`, `GET /api/categories/:slug`. Admin CRUD: `/api/admin/concerns/*`, `/api/admin/categories/*`.
 
-### Earlier in this build cycle
-- Tablet/Desktop responsive overhaul (removed mobile-locked `max-w-md`)
-- Multi-banner Hero Carousel + Admin manager
-- Complete TBL (To Be Launched) / Preorder system (products + combos), launch date May 21 2026
-- Homepage loading optimization (preconnects, fetchpriority, shimmer skeleton)
-- Expanded detailed Homepage FAQs (12 entries, 400-700 chars each)
-- Admin tablet login fix (no iOS zoom)
+- **Frontend** Homepage now leads with Flipkart-inspired flow:
+  1. Hero carousel (existing banners, image-led)
+  2. **Horizontal concern tabs strip** (`ConcernCategoryHub.js`) — For You / Anti-Aging / Acne / Pigmentation / Dullness / Dark Circles / Dryness / Oily / Sensitive (scrollable circular avatars)
+  3. Existing intro/featured (kept)
+  4. **Shop by Concern** premium tile grid — each tile uses concern's accent gradient + image + icon chip + Shop now CTA
+  5. **Shop by Category** routine builder (Cleanser / Serum / Moisturizer / Sunscreen / Eye Care) + dedicated rose-pink **Cosmetics & Makeup** strip with the 3 makeup sub-tiles
+  6. Existing combo/kit/bestseller/FAQ/etc. sections
 
-### Cart / Checkout
-- Cart Coupon — No reload (3 coupons + manual entry, instant Apply)
-- Checkout Quantity Tiers — No reload (2/3/4+ items API update)
-- Auto Monthly Coupons (3/month + WELCOME50 always live)
+- **New pages**:
+  - `/concern/:slug` and `/category/:slug` → `pages/ConcernCategoryPage.js` (shared component, mode prop). Hero uses concern's accent color, sub-category filter chips on concern pages, exports a reusable `ProductCard` used everywhere.
 
-### Text Hierarchy
-- Product name: text-base, Price: text-xl, Badges/ratings: text-xs, Buttons: text-sm
+- **Shop page combo cards** redesigned — image-led split layout, badges, savings ribbon, rating/sold count, mini product pills (what's inside), big bold price + green CTA "ADD KIT".
+
+- **Product cards** (Shop + ConcernPage + CategoryPage): trust-rich design with status ribbon (#1 Bestseller / Coming Soon / Dermatologist Tested), discount + Hot chips, wishlist, hover zoom, rating + review count, big price + SAVE ₹X, WELCOME50 coupon banner, live "viewing" + animated stock progress bar, gradient green CTA, trust footer (Free ship · 30-day · COD).
+
+### Admin Panel updates
+- New page `/admin/concerns` (`pages/admin/AdminConcerns.js`) — tabbed UI for Concerns + Categories, list cards with active toggle, modal editor with all fields (slug, name, tagline, icon, image URL preview, description, accent colors via color picker, sort order, active toggle, group).
+- New sidebar link "Concerns & Categories" in admin dashboard.
+- `AdminProducts` edit form extended with **Category dropdown** + **multi-select Concern chips** for assigning each product to its concerns and category.
 
 ## Pending / Backlog
 
 ### P1
-- Apply detailed FAQ pattern to Shop, Product Detail, About, Skin Analysis pages (extract `FAQSection.js`)
-- End-to-end flow verification: cart coupon, COD ₹50, pincode autodetect, email validation
-- Order Success page Meta Pixel + Google Ads conversion ID wiring (need actual IDs from user)
-- Multi-product email confirmation template (currently single-product legacy)
+- Rich `ProductDetailPage` upgrade (apply same trust pattern to PDP hero)
+- Cart cross-sell strip using same ProductCard component
+- Mobile bottom-nav (Home / Shop / Categories / Account / Cart) — Flipkart-style
+- Replace placeholder Unsplash photos with real packaging shots
+- Preserve "scroll progress" on horizontal concern tabs
+
+### P2
+- Order Success page Meta Pixel + Google Ads conversion ID wiring
+- Multi-product email confirmation template
 - Polish About page, Blog page, Skin Analysis flow
 
-### P2 — Admin Image Manager rollout
-- Before/After image uploads in admin
-- Blog featured image upload
-- Landing page image upload
-- Real product photos
-
-### P3 — Growth Features
+### P3 — Growth
 - Customer referral program (₹50 / referral)
 - Wishlist functionality
 - Stock-out / Waitlist signup
-- Customer video testimonials (record/upload from PDP)
-- Subscribe & Save (monthly auto-reorder + extra discount)
+- Customer video testimonials
+- Subscribe & Save (monthly auto-reorder)
 
 ## Credentials
 - Admin: password `celestaglow2024` at `/admin`
@@ -75,6 +60,10 @@
 
 ## Architecture
 - React (frontend) + FastAPI (backend) + MongoDB
-- Cart utilities centralized in `/pages/Homepage.js` exports
-- Cart sound utility in `/utils/cartSound.js`
-- Premium Combo Deal layout shared between Homepage and ShopPage (consider extracting `<CompleteKitCard />` later)
+- Brand color: `#22c55e` (Tailwind green-500)
+- New collections: `concerns`, `categories`
+- Products extended with `concerns: string[]` and `category: string` referencing the new collections
+- Idempotent seed runs on startup (`concerns_seed.run_concerns_seed`)
+
+## Mocked / placeholder
+- Razorpay test keys, SMTP credentials, Delhivery, WhatsApp, Emergent LLM key all use dummy values — replace before production.

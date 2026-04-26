@@ -429,50 +429,112 @@ function ShopPage() {
 
         {/* MORE COMBO DEALS */}
         {otherCombos.length > 0 && (
-          <section className="mt-2">
-            <div className="mb-5">
-              <p className="text-[11px] font-bold text-green-700 uppercase tracking-[0.25em] mb-1">Bundle & Save</p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-black text-gray-900">More Combo Deals</h2>
+          <section className="mt-2" data-testid="shop-more-combos">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+              <div>
+                <p className="text-[11px] font-bold text-green-700 uppercase tracking-[0.25em] mb-1.5 flex items-center gap-2">
+                  <span className="h-px w-8 bg-green-600/40" /> Bundle &amp; Save
+                </p>
+                <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-black text-gray-900 leading-tight">
+                  More <span className="italic text-green-700">Combo Deals</span>
+                </h2>
+                <p className="text-sm text-gray-500 mt-1.5">Targeted routines · Save up to 50%</p>
+              </div>
+              <div className="flex items-center gap-2 text-[11px] font-bold flex-wrap">
+                <span className="bg-green-50 text-green-800 px-3 py-1.5 rounded-full ring-1 ring-green-100 flex items-center gap-1.5"><Truck size={12} /> Free shipping</span>
+                <span className="bg-amber-50 text-amber-800 px-3 py-1.5 rounded-full ring-1 ring-amber-100 flex items-center gap-1.5"><Shield size={12} /> 30-Day return</span>
+              </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              {otherCombos.map(combo => (
-                <div key={combo.combo_id} className="group bg-white rounded-2xl ring-1 ring-green-50 hover:ring-green-200 overflow-hidden hover:shadow-xl hover:shadow-green-900/[0.08] hover:-translate-y-0.5 transition-all duration-300" data-testid={`shop-combo-card-${combo.combo_id}`}>
-                  <div className="relative aspect-[16/9] bg-gradient-to-br from-green-50 via-white to-amber-50/50 overflow-hidden">
-                    {combo.image ? (
-                      <img src={combo.image} alt={combo.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <Package className="w-14 h-14 text-green-200" />
-                      </div>
-                    )}
-                    <div className="absolute top-3 left-3 flex gap-2">
-                      {combo.badge && (
-                        <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md ${combo.badge === 'Popular' ? 'bg-amber-400 text-amber-950' : 'bg-green-700 text-white'}`}>{combo.badge}</span>
-                      )}
-                      <span className="bg-white/90 backdrop-blur text-green-800 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md">{combo.product_slugs?.length} Products</span>
-                    </div>
-                    <div className="absolute top-3 right-3">
-                      <span className="bg-amber-400 text-amber-950 text-[11px] font-black px-2.5 py-1 rounded-full shadow-lg">SAVE {combo.discount_percent}%</span>
-                    </div>
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-base sm:text-lg font-black text-gray-900 mb-1">{combo.name}</h3>
-                    <p className="text-xs sm:text-sm text-gray-500 mb-3 line-clamp-2">{combo.description}</p>
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-2xl font-black text-gray-900">₹{combo.combo_prepaid_price?.toLocaleString()}</span>
-                          <span className="text-sm text-gray-400 line-through">₹{combo.mrp_total?.toLocaleString()}</span>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+              {otherCombos.map(combo => {
+                const savings = (combo.mrp_total || 0) - (combo.combo_prepaid_price || 0);
+                return (
+                  <div
+                    key={combo.combo_id}
+                    className="group relative bg-white rounded-3xl ring-1 ring-gray-200/70 hover:ring-green-300 overflow-hidden hover:shadow-[0_20px_60px_-15px_rgba(34,197,94,0.25)] hover:-translate-y-1 transition-all duration-500"
+                    data-testid={`shop-combo-card-${combo.combo_id}`}
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-5">
+                      {/* IMAGE */}
+                      <div className="sm:col-span-2 relative aspect-[4/3] sm:aspect-auto bg-gradient-to-br from-green-50 via-white to-amber-50/40 overflow-hidden">
+                        {combo.image ? (
+                          <img src={combo.image} alt={combo.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        ) : (
+                          <div className="absolute inset-0 flex items-center justify-center">
+                            <Package className="w-14 h-14 text-green-200" />
+                          </div>
+                        )}
+                        <div className="absolute inset-x-0 top-0 p-2.5 flex flex-wrap gap-1.5 justify-between">
+                          {combo.badge && (
+                            <span className={`text-[10px] font-black px-2.5 py-1 rounded-full shadow-md tracking-wide ${combo.badge === 'Popular' ? 'bg-amber-400 text-amber-950' : 'bg-green-700 text-white'}`}>
+                              {combo.badge.toUpperCase()}
+                            </span>
+                          )}
+                          {combo.discount_percent > 0 && (
+                            <span className="bg-red-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md ml-auto">−{combo.discount_percent}%</span>
+                          )}
                         </div>
-                        <p className="text-[11px] text-green-700 font-semibold">You save ₹{(combo.mrp_total - combo.combo_prepaid_price)?.toLocaleString()}</p>
+                        <div className="absolute inset-x-0 bottom-0 p-2.5 flex justify-between items-end">
+                          <span className="bg-white/95 backdrop-blur text-green-900 text-[10px] font-black px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <Package size={10} /> {combo.product_slugs?.length} items
+                          </span>
+                          {savings > 0 && (
+                            <span className="bg-amber-400 text-amber-950 text-[10px] font-black px-2.5 py-1 rounded-full shadow-md">SAVE ₹{savings.toLocaleString()}</span>
+                          )}
+                        </div>
                       </div>
-                      <button onClick={() => addComboToCart(combo.combo_id)} className="bg-green-700 hover:bg-green-800 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-1.5 shadow-sm hover:shadow-md transition-all" data-testid={`shop-add-combo-${combo.combo_id}`}>
-                        <ShoppingCart size={14} /> Add
-                      </button>
+
+                      {/* DETAILS */}
+                      <div className="sm:col-span-3 p-5 flex flex-col">
+                        <div className="flex items-center gap-1 mb-1.5">
+                          {[1,2,3,4,5].map(i => <Star key={i} size={11} className="fill-amber-400 text-amber-400" />)}
+                          <span className="text-[10px] font-bold text-gray-700 ml-0.5">4.9</span>
+                          <span className="text-[10px] text-gray-400">· 5k+ kits sold</span>
+                        </div>
+                        <h3 className="font-heading text-lg sm:text-xl font-black text-gray-900 leading-tight mb-1 group-hover:text-green-700 transition-colors">{combo.name}</h3>
+                        <p className="text-xs sm:text-sm text-gray-500 line-clamp-2 mb-3">{combo.description}</p>
+
+                        {/* Mini product list */}
+                        {combo.product_slugs?.length > 0 && (
+                          <div className="flex items-center gap-1 mb-3 flex-wrap">
+                            {combo.product_slugs.slice(0, 4).map(slug => {
+                              const p = products.find(pr => pr.slug === slug);
+                              return p ? (
+                                <span key={slug} className="text-[10px] bg-green-50 text-green-800 font-semibold px-2 py-0.5 rounded-full ring-1 ring-green-100 truncate max-w-[110px]">
+                                  {p.short_name}
+                                </span>
+                              ) : null;
+                            })}
+                            {combo.product_slugs.length > 4 && (
+                              <span className="text-[10px] bg-gray-100 text-gray-700 font-semibold px-2 py-0.5 rounded-full">+{combo.product_slugs.length - 4} more</span>
+                            )}
+                          </div>
+                        )}
+
+                        <div className="mt-auto flex items-end justify-between gap-3 pt-2 border-t border-gray-100">
+                          <div>
+                            <div className="flex items-baseline gap-1.5">
+                              <span className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">₹{combo.combo_prepaid_price?.toLocaleString()}</span>
+                              <span className="text-xs text-gray-400 line-through">₹{combo.mrp_total?.toLocaleString()}</span>
+                            </div>
+                            <p className="text-[11px] text-green-700 font-bold mt-0.5">You save ₹{savings.toLocaleString()}</p>
+                          </div>
+                          <button
+                            onClick={() => addComboToCart(combo.combo_id)}
+                            className="group/btn relative bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-4 sm:px-5 py-2.5 rounded-full font-black text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-green-700/25 hover:shadow-lg hover:-translate-y-0.5 transition-all"
+                            data-testid={`shop-add-combo-${combo.combo_id}`}
+                          >
+                            <ShoppingCart size={14} />
+                            <span className="tracking-wide">ADD KIT</span>
+                            <ArrowRight size={13} className="transition-transform group-hover/btn:translate-x-1" />
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         )}

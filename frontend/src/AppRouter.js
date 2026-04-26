@@ -12,6 +12,7 @@ const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
 const ShopPage = lazy(() => import('./pages/ShopPage'));
 const CartPage = lazy(() => import('./pages/CartPage'));
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
+const ConcernCategoryPage = lazy(() => import('./pages/ConcernCategoryPage'));
 
 // Lazy loaded public pages (loaded on demand)
 const OrderSuccessPage = lazy(() => import('./pages/OrderSuccessPage'));
@@ -45,6 +46,7 @@ const AdminLandingPages = lazy(() => import('./pages/admin/AdminLandingPages'));
 const AdminEmployees = lazy(() => import('./pages/admin/AdminEmployees'));
 const AdminCustomers = lazy(() => import('./pages/admin/AdminCustomers'));
 const AdminProducts = lazy(() => import('./pages/admin/AdminProducts'));
+const AdminConcerns = lazy(() => import('./pages/admin/AdminConcerns'));
 const AdminRetention = lazy(() => import('./pages/admin/AdminRetention'));
 
 // Employee Pages
@@ -115,6 +117,7 @@ function App() {
         <Route path="/admin/employees" element={<AdminLayout><AdminEmployees /></AdminLayout>} />
         <Route path="/admin/customers" element={<AdminLayout><AdminCustomers /></AdminLayout>} />
         <Route path="/admin/products" element={<AdminLayout><AdminProducts /></AdminLayout>} />
+        <Route path="/admin/concerns" element={<AdminLayout><AdminConcerns /></AdminLayout>} />
         <Route path="/admin/retention" element={<AdminLayout><AdminRetention /></AdminLayout>} />
         
         {/* Employee Routes */}
@@ -217,6 +220,12 @@ function App() {
               <Route path="/" element={<PublicLayout><Homepage /></PublicLayout>} />
               <Route path="/shop" element={
                 <PublicLayout><Suspense fallback={<PageLoader />}><ShopPage /></Suspense></PublicLayout>
+              } />
+              <Route path="/concern/:slug" element={
+                <PublicLayout><Suspense fallback={<PageLoader />}><ConcernCategoryPage mode="concern" /></Suspense></PublicLayout>
+              } />
+              <Route path="/category/:slug" element={
+                <PublicLayout><Suspense fallback={<PageLoader />}><ConcernCategoryPage mode="category" /></Suspense></PublicLayout>
               } />
               <Route path="/product/:slug" element={
                 <PublicLayout><Suspense fallback={<PageLoader />}><ProductDetailPage /></Suspense></PublicLayout>
