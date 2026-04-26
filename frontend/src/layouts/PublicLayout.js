@@ -1,6 +1,7 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Navigation from '../components/Navigation';
-import NicheSwitcher from '../components/NicheSwitcher';
+import NicheCardSwitcher from '../components/NicheCardSwitcher';
+import MobileBottomNav from '../components/MobileBottomNav';
 import Footer from '../components/Footer';
 import WhatsAppButton from '../components/WhatsAppButton';
 import { useTracking } from '../providers/TrackingProvider';
@@ -46,13 +47,16 @@ function PublicLayout({ children }) {
       {/* Navigation - always visible */}
       <Navigation />
 
-      {/* Top 3-pill niche switcher (Anti-Aging / Skincare / Cosmetics) */}
-      <NicheSwitcher />
+      {/* Top 3-card niche switcher (Anti-Aging / Skincare / Cosmetics) */}
+      <NicheCardSwitcher />
       
       {/* Main content */}
-      <main>
+      <main className="pb-20 lg:pb-0">
         {children}
       </main>
+      
+      {/* Mobile bottom nav (Home / Categories / Routine / Account / Cart) */}
+      <MobileBottomNav />
       
       {/* Footer - site-wide */}
       <Footer />
