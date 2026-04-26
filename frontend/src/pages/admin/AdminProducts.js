@@ -275,7 +275,20 @@ function AdminProducts() {
                   <div className="rounded-xl border border-pink-100 bg-pink-50/40 p-3 space-y-3">
                     <div className="flex items-center gap-2">
                       <Tag size={14} className="text-pink-700" />
-                      <span className="text-xs font-bold text-pink-900 tracking-wide">CATEGORY &amp; CONCERNS</span>
+                      <span className="text-xs font-bold text-pink-900 tracking-wide">NICHE · CATEGORY · CONCERNS</span>
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-gray-500 mb-1 block">Niche (top-level 3-pill destination)</label>
+                      <select
+                        value={editProduct.niche || 'anti-aging'}
+                        onChange={e => setEditProduct({ ...editProduct, niche: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-lg text-sm bg-white"
+                        data-testid="edit-product-niche"
+                      >
+                        <option value="anti-aging">✨ Anti-Aging (flagship brand)</option>
+                        <option value="skincare">💧 Skincare</option>
+                        <option value="cosmetics">💄 Cosmetics &amp; Makeup</option>
+                      </select>
                     </div>
                     <div>
                       <label className="text-xs font-semibold text-gray-500 mb-1 block">Category</label>

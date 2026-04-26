@@ -1,46 +1,60 @@
 # Celesta Glow PRD
 
-## Latest Update: April 26, 2026 (Niche/Concern-based revamp)
+## Latest Update: April 26, 2026 (Three-Niche dashboard restructure)
 
-### Brand colour normalisation (matches celestaglow.com)
-- Brand green is `#22c55e` (Tailwind `green-500`); globally swapped from the old `emerald-*` family. Logo, hero, ribbons, CTAs, panels, badges and chips now match the live site exactly.
+### Brand colour
+- `#22c55e` (Tailwind `green-500`) confirmed from celestaglow.com.
 
-### Niche / Problem-based skincare restructure
-- **Backend** (`/app/backend/concerns_seed.py`, `/app/backend/routes/concerns.py`):
-  - 8 skin **concerns** seeded: Anti-Aging, Acne & Blemishes, Pigmentation, Dullness, Dark Circles, Dryness, Oily Skin, Sensitive Skin (each with accent color, image, tagline, description).
-  - 6 **categories** seeded: Cleansers, Serums, Moisturizers & Creams, Sunscreens, Eye Care, Cosmetics & Makeup (group: skincare/cosmetics).
-  - 8 new sample products added with Unsplash images: Vitamin C Glow Serum, Acne Control Spot Gel, Hydra-Boost Toner, Niacinamide Pore Serum, Daily Moisturizer, Lip & Cheek Tint, Tinted Lip Balm SPF 15, Brow Definer Pencil.
-  - Existing 5 products backfilled with `concerns[]` arrays.
-  - Public API: `GET /api/concerns`, `GET /api/concerns/:slug`, `GET /api/categories`, `GET /api/categories/:slug`. Admin CRUD: `/api/admin/concerns/*`, `/api/admin/categories/*`.
+### Three-niche structure (Flipkart-style 3-pill switcher)
+The site now has 3 top-level niches, switched via a sticky 3-pill bar above the brand bar:
+1. **Anti-Aging** (`/`) — flagship Celesta Glow brand line (5 anti-aging products + Complete Kit + brand story).
+2. **Skincare** (`/skincare`) — broader skincare niche home: hero, Bestsellers strip, Shop by Concern grid, Shop by Category, "free skin analysis" CTA.
+3. **Cosmetics & Makeup** (`/cosmetics`) — makeup niche home: editorial hero, "The Makeup Edit" 4 sub-category tiles (Lipstick · Eye · Brow · Face), Bestsellers, Complete-the-Look CTA.
 
-- **Frontend** Homepage now leads with Flipkart-inspired flow:
-  1. Hero carousel (existing banners, image-led)
-  2. **Horizontal concern tabs strip** (`ConcernCategoryHub.js`) — For You / Anti-Aging / Acne / Pigmentation / Dullness / Dark Circles / Dryness / Oily / Sensitive (scrollable circular avatars)
-  3. Existing intro/featured (kept)
-  4. **Shop by Concern** premium tile grid — each tile uses concern's accent gradient + image + icon chip + Shop now CTA
-  5. **Shop by Category** routine builder (Cleanser / Serum / Moisturizer / Sunscreen / Eye Care) + dedicated rose-pink **Cosmetics & Makeup** strip with the 3 makeup sub-tiles
-  6. Existing combo/kit/bestseller/FAQ/etc. sections
+### Backend additions
+- New collection `niches` with 3 entries (anti-aging / skincare / cosmetics) with accent colors + routes.
+- Added `niche` field on every product. 5 products tagged anti-aging, 5 skincare, 7 cosmetics. Categories now 10 total (5 skincare + 5 cosmetics including new sub-cats: lipstick, eye-makeup, brow, face-makeup).
+- 4 new sample makeup products: Matte Velvet Lipstick, Liquid Eyeliner, Volume Boost Mascara, Cream Blush Stick.
+- API: `GET /api/niches`, `GET /api/products?niche=&category=&concern=`.
+- Idempotent seed upserts new categories/concerns/products on every restart without resetting existing.
 
-- **New pages**:
-  - `/concern/:slug` and `/category/:slug` → `pages/ConcernCategoryPage.js` (shared component, mode prop). Hero uses concern's accent color, sub-category filter chips on concern pages, exports a reusable `ProductCard` used everywhere.
+### Frontend additions
+- `components/NicheSwitcher.js` — sticky-feel 3-pill bar (active pill uses niche accent gradient + tagline).
+- `pages/SkincareHome.js` — cyan-themed niche home.
+- `pages/CosmeticsHome.js` — rose-pink themed niche home with editorial 3-image hero collage.
+- `components/ConcernCategoryHub.js` — `ShopByConcern`, `ShopByCategory` exported sections (used inside SkincareHome).
+- `pages/ConcernCategoryPage.js` — shared component for `/concern/:slug` and `/category/:slug` (sub-category filter chips on concern pages, exports reusable `ProductCard`).
+- New routes: `/skincare`, `/cosmetics`, `/concern/:slug`, `/category/:slug`.
+- `PublicLayout.js` mounts `<NicheSwitcher />` above `<main>` so all 3 niches share it.
 
-- **Shop page combo cards** redesigned — image-led split layout, badges, savings ribbon, rating/sold count, mini product pills (what's inside), big bold price + green CTA "ADD KIT".
+### Admin updates
+- Sidebar link **Concerns & Categories** → `/admin/concerns` (tabbed UI for both, color-picker accent gradient editor for concerns, group dropdown for categories).
+- AdminProducts edit form: **Niche dropdown** (Anti-Aging / Skincare / Cosmetics), **Category dropdown**, **multi-select Concern chips**.
 
-- **Product cards** (Shop + ConcernPage + CategoryPage): trust-rich design with status ribbon (#1 Bestseller / Coming Soon / Dermatologist Tested), discount + Hot chips, wishlist, hover zoom, rating + review count, big price + SAVE ₹X, WELCOME50 coupon banner, live "viewing" + animated stock progress bar, gradient green CTA, trust footer (Free ship · 30-day · COD).
+### Trust-rich product card (used on Shop, Concern, Category, niche-home pages)
+- Status ribbon (#1 Bestseller / Coming Soon / Dermatologist Tested)
+- Discount + Hot chips, wishlist heart
+- Hover zoom + green radial glow
+- Rating row + score + review count
+- Bold price + green SAVE ₹X
+- WELCOME50 coupon banner
+- Live "viewing" + animated stock progress bar + "X+ sold this week"
+- Gradient green CTA with arrow micro-animation
+- Trust footer (Free ship · 30-day · COD)
 
-### Admin Panel updates
-- New page `/admin/concerns` (`pages/admin/AdminConcerns.js`) — tabbed UI for Concerns + Categories, list cards with active toggle, modal editor with all fields (slug, name, tagline, icon, image URL preview, description, accent colors via color picker, sort order, active toggle, group).
-- New sidebar link "Concerns & Categories" in admin dashboard.
-- `AdminProducts` edit form extended with **Category dropdown** + **multi-select Concern chips** for assigning each product to its concerns and category.
+### Combo deal cards (Shop page)
+- Image-led split layout (image | details)
+- Badges + savings ribbon + 4.9★ rating + 5k+ kits sold
+- Mini product pills showing what's inside
+- Big bold price + "ADD KIT" gradient CTA
 
 ## Pending / Backlog
 
 ### P1
-- Rich `ProductDetailPage` upgrade (apply same trust pattern to PDP hero)
-- Cart cross-sell strip using same ProductCard component
-- Mobile bottom-nav (Home / Shop / Categories / Account / Cart) — Flipkart-style
+- Apply trust-card pattern to ProductDetailPage hero
+- Mobile bottom-nav (Home / Categories / Account / Cart) — Flipkart-style
 - Replace placeholder Unsplash photos with real packaging shots
-- Preserve "scroll progress" on horizontal concern tabs
+- Currently `/` (Anti-Aging niche) shows full catalog products in its bestsellers — could filter to niche=anti-aging only
 
 ### P2
 - Order Success page Meta Pixel + Google Ads conversion ID wiring
@@ -48,22 +62,23 @@
 - Polish About page, Blog page, Skin Analysis flow
 
 ### P3 — Growth
-- Customer referral program (₹50 / referral)
-- Wishlist functionality
+- Personalized "For You" home strip (last-viewed concerns from localStorage)
+- Customer referral program (₹50/referral)
+- Wishlist persistence
 - Stock-out / Waitlist signup
-- Customer video testimonials
 - Subscribe & Save (monthly auto-reorder)
+- Customer video testimonials
 
 ## Credentials
 - Admin: password `celestaglow2024` at `/admin`
 - Employees: `orderteam`/`VclhxCbJ`, `testadmin`/`TestPass123` at `/employee/login`
 
 ## Architecture
-- React (frontend) + FastAPI (backend) + MongoDB
+- React + FastAPI + MongoDB
 - Brand color: `#22c55e` (Tailwind green-500)
-- New collections: `concerns`, `categories`
-- Products extended with `concerns: string[]` and `category: string` referencing the new collections
+- Collections: `products` (extended with `niche`, `concerns[]`, `category`), `concerns`, `categories`, `niches`, `combos`, `coupons`, etc.
 - Idempotent seed runs on startup (`concerns_seed.run_concerns_seed`)
 
 ## Mocked / placeholder
-- Razorpay test keys, SMTP credentials, Delhivery, WhatsApp, Emergent LLM key all use dummy values — replace before production.
+- Razorpay test keys, SMTP credentials, Delhivery, WhatsApp, Emergent LLM key all use dummy values.
+- Sample product images are Unsplash placeholders.

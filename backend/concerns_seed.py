@@ -179,6 +179,46 @@ CATEGORIES = [
         "is_active": True,
         "group": "cosmetics",
     },
+    {
+        "slug": "lipstick",
+        "name": "Lipstick & Lip Color",
+        "tagline": "Tints, mattes, glosses",
+        "icon": "💋",
+        "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80",
+        "sort_order": 7,
+        "is_active": True,
+        "group": "cosmetics",
+    },
+    {
+        "slug": "eye-makeup",
+        "name": "Eye Makeup",
+        "tagline": "Eyeliner, mascara, kajal",
+        "icon": "👁️",
+        "image": "https://images.unsplash.com/photo-1583241800698-9c2e3a7b8ba8?auto=format&fit=crop&w=800&q=80",
+        "sort_order": 8,
+        "is_active": True,
+        "group": "cosmetics",
+    },
+    {
+        "slug": "brow",
+        "name": "Brow",
+        "tagline": "Pencils, gels, definers",
+        "icon": "✏️",
+        "image": "https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80",
+        "sort_order": 9,
+        "is_active": True,
+        "group": "cosmetics",
+    },
+    {
+        "slug": "face-makeup",
+        "name": "Face Makeup",
+        "tagline": "Foundation, blush, highlighter",
+        "icon": "🎨",
+        "image": "https://images.unsplash.com/photo-1631730486572-226d1f595b68?auto=format&fit=crop&w=800&q=80",
+        "sort_order": 10,
+        "is_active": True,
+        "group": "cosmetics",
+    },
 ]
 
 
@@ -281,7 +321,7 @@ NEW_SAMPLE_PRODUCTS = [
         "short_name": "Lip & Cheek Tint",
         "tagline": "2-in-1 Multi-Use Stain",
         "description": "A buildable, weightless lip and cheek tint with hyaluronic acid and vitamin E. Long-wearing, transfer-resistant, dermatologically tested.",
-        "category": "cosmetics-makeup",
+        "category": "lipstick",
         "concerns": [],
         "key_ingredients": "Hyaluronic Acid + Vitamin E",
         "ingredients_full": "Aqua, Glycerin, Propanediol, CI 15850, Sodium Hyaluronate, Tocopherol, Phenoxyethanol",
@@ -299,7 +339,7 @@ NEW_SAMPLE_PRODUCTS = [
         "short_name": "Tinted Lip Balm SPF 15",
         "tagline": "Sun protection + a kiss of color",
         "description": "A nourishing tinted lip balm with SPF 15, shea butter, and vitamin E. Locks in moisture, protects from UV, and gives a soft natural tint.",
-        "category": "cosmetics-makeup",
+        "category": "lipstick",
         "concerns": ["dryness"],
         "key_ingredients": "Shea Butter + SPF 15 + Vitamin E",
         "ingredients_full": "Butyrospermum Parkii (Shea) Butter, Ricinus Communis (Castor) Seed Oil, Cera Alba, Octinoxate, Tocopherol, Hydrogenated Castor Oil, CI 77491",
@@ -317,7 +357,7 @@ NEW_SAMPLE_PRODUCTS = [
         "short_name": "Brow Definer Pencil",
         "tagline": "Hair-fine 1.5mm tip · Smudge-proof",
         "description": "An ultra-fine 1.5mm tip brow pencil for hair-like strokes. Smudge-proof, water-resistant, and lasts 12+ hours.",
-        "category": "cosmetics-makeup",
+        "category": "brow",
         "concerns": [],
         "key_ingredients": "Carnauba Wax + Iron Oxides",
         "ingredients_full": "Hydrogenated Polyisobutene, Synthetic Wax, Iron Oxides (CI 77491, CI 77492, CI 77499), Carnauba Wax, Tocopherol",
@@ -328,6 +368,141 @@ NEW_SAMPLE_PRODUCTS = [
         "mrp": 499, "prepaid_price": 299, "cod_price": 349, "cod_advance": 29,
         "discount_percent": 40, "badge": "", "is_active": True, "sort_order": 13,
         "rating": 4.6, "reviews_count": 256, "skin_type": "All Skin Types",
+    },
+    {
+        "slug": "matte-velvet-lipstick",
+        "name": "Celesta Glow Matte Velvet Lipstick",
+        "short_name": "Matte Velvet Lipstick",
+        "tagline": "Long-wear · Hyaluronic Acid Infused",
+        "description": "A weightless matte lipstick that lasts 12 hours without drying lips. Infused with Hyaluronic Acid + Vitamin E.",
+        "category": "lipstick",
+        "concerns": [],
+        "key_ingredients": "Hyaluronic Acid + Vitamin E + Jojoba",
+        "ingredients_full": "Ricinus Communis (Castor) Seed Oil, Hydrogenated Polyisobutene, Sodium Hyaluronate, Tocopherol, Iron Oxides, CI 15850",
+        "benefits": ["12-hour intense matte wear", "Hydrating, never cakey", "Buildable color payoff", "Vegan & cruelty-free"],
+        "how_to_use": "Apply directly to lips. Build up for deeper color.",
+        "size": "3.5g / 0.12 oz",
+        "images": ["https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=1000&q=80"],
+        "mrp": 599, "prepaid_price": 349, "cod_price": 399, "cod_advance": 29,
+        "discount_percent": 42, "badge": "Bestseller", "is_active": True, "sort_order": 14,
+        "rating": 4.7, "reviews_count": 612, "skin_type": "All Skin Types",
+    },
+    {
+        "slug": "liquid-eyeliner-jet-black",
+        "name": "Celesta Glow Liquid Eyeliner — Jet Black",
+        "short_name": "Liquid Eyeliner",
+        "tagline": "Felt-tip · 24h Smudge-proof",
+        "description": "A precision felt-tip liquid eyeliner with deep jet-black pigment. Smudge-proof, water-resistant, 24-hour wear.",
+        "category": "eye-makeup",
+        "concerns": [],
+        "key_ingredients": "Carbon Black + Acrylates Copolymer",
+        "ingredients_full": "Aqua, Acrylates Copolymer, Glycerin, Phenoxyethanol, Iron Oxide (CI 77499), Polysorbate 20",
+        "benefits": ["Ultra-thin precision felt tip", "Jet-black intense pigment", "24-hour smudge-proof", "Water-resistant"],
+        "how_to_use": "Glide along the lash line for a thin or thick line.",
+        "size": "1ml / 0.03 fl oz",
+        "images": ["https://images.unsplash.com/photo-1631730486572-226d1f595b68?auto=format&fit=crop&w=1000&q=80"],
+        "mrp": 549, "prepaid_price": 299, "cod_price": 349, "cod_advance": 29,
+        "discount_percent": 46, "badge": "New Launch", "is_active": True, "sort_order": 15,
+        "rating": 4.6, "reviews_count": 384, "skin_type": "All Skin Types",
+    },
+    {
+        "slug": "volumizing-mascara",
+        "name": "Celesta Glow Volume Boost Mascara",
+        "short_name": "Volume Boost Mascara",
+        "tagline": "10x Volume · Smudge & Flake-Proof",
+        "description": "A volumizing mascara with bamboo-fiber brush for 10x lash volume. Smudge-proof, flake-free, all-day wear.",
+        "category": "eye-makeup",
+        "concerns": [],
+        "key_ingredients": "Bamboo Extract + Pro-Vitamin B5",
+        "ingredients_full": "Aqua, Cera Alba, Iron Oxide (CI 77499), Stearic Acid, Bambusa Vulgaris Extract, Panthenol, Phenoxyethanol",
+        "benefits": ["10x volume in 2 coats", "Smudge & flake-proof", "Conditions lashes", "Easy water-based removal"],
+        "how_to_use": "Apply 2 coats from root to tip, zigzag motion.",
+        "size": "9ml / 0.30 fl oz",
+        "images": ["https://images.unsplash.com/photo-1599733589046-8a0a8044f2cf?auto=format&fit=crop&w=1000&q=80"],
+        "mrp": 599, "prepaid_price": 379, "cod_price": 429, "cod_advance": 29,
+        "discount_percent": 37, "badge": "", "is_active": True, "sort_order": 16,
+        "rating": 4.5, "reviews_count": 289, "skin_type": "All Eyes",
+    },
+    {
+        "slug": "blush-stick-rose",
+        "name": "Celesta Glow Cream Blush Stick — Rose Petal",
+        "short_name": "Cream Blush Stick",
+        "tagline": "Buildable · Dewy Finish",
+        "description": "A creamy blush stick with a soft dewy finish. Blendable, buildable, and gives skin a healthy flush.",
+        "category": "face-makeup",
+        "concerns": [],
+        "key_ingredients": "Squalane + Vitamin E + Jojoba",
+        "ingredients_full": "Caprylic/Capric Triglyceride, Squalane, Tocopherol, Jojoba Esters, Iron Oxides, Mica",
+        "benefits": ["Buildable dewy color", "Hydrating, weightless", "All-day wear", "Lip + cheek dual-use"],
+        "how_to_use": "Dot onto cheeks and blend with fingertips. Also works on lips.",
+        "size": "5g / 0.17 oz",
+        "images": ["https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=1000&q=80"],
+        "mrp": 549, "prepaid_price": 329, "cod_price": 379, "cod_advance": 29,
+        "discount_percent": 40, "badge": "", "is_active": True, "sort_order": 17,
+        "rating": 4.6, "reviews_count": 198, "skin_type": "All Skin Types",
+    },
+]
+
+
+# Niche assignment for ALL products (skincare-flagship / skincare / cosmetics)
+PRODUCT_NICHES = {
+    # Anti-Aging niche (the flagship Celesta Glow brand line)
+    "anti-aging-serum":   "anti-aging",
+    "anti-aging-cream":   "anti-aging",
+    "under-eye-cream":    "anti-aging",
+    "sunscreen":          "anti-aging",
+    "cleanser":           "anti-aging",
+    # Skincare niche (broader skin concerns range)
+    "vitamin-c-glow-serum":    "skincare",
+    "acne-control-gel":        "skincare",
+    "hydra-boost-toner":       "skincare",
+    "niacinamide-pore-serum":  "skincare",
+    "daily-moisturizer":       "skincare",
+    # Cosmetics niche (makeup line)
+    "lip-cheek-tint":         "cosmetics",
+    "tinted-lip-balm-spf":    "cosmetics",
+    "brow-definer-pencil":    "cosmetics",
+    "matte-velvet-lipstick":  "cosmetics",
+    "liquid-eyeliner-jet-black": "cosmetics",
+    "volumizing-mascara":     "cosmetics",
+    "blush-stick-rose":       "cosmetics",
+}
+
+
+# Niche metadata for the top 3-pill switcher
+NICHES = [
+    {
+        "slug": "anti-aging",
+        "name": "Anti-Aging",
+        "tagline": "Our Flagship Range",
+        "icon": "✨",
+        "accent_from": "#dcfce7",
+        "accent_to": "#bbf7d0",
+        "accent_text": "#14532d",
+        "route": "/",
+        "sort_order": 1,
+    },
+    {
+        "slug": "skincare",
+        "name": "Skincare",
+        "tagline": "Routine for every skin type",
+        "icon": "💧",
+        "accent_from": "#cffafe",
+        "accent_to": "#a5f3fc",
+        "accent_text": "#155e75",
+        "route": "/skincare",
+        "sort_order": 2,
+    },
+    {
+        "slug": "cosmetics",
+        "name": "Cosmetics & Makeup",
+        "tagline": "Beauty beyond skincare",
+        "icon": "💄",
+        "accent_from": "#fce7f3",
+        "accent_to": "#fbcfe8",
+        "accent_text": "#831843",
+        "route": "/cosmetics",
+        "sort_order": 3,
     },
 ]
 
@@ -343,24 +518,25 @@ EXISTING_PRODUCT_CONCERNS = {
 
 
 async def seed_concerns_and_categories(db):
-    """Seed concerns + categories collections (idempotent)."""
-    # Concerns
-    if await db.concerns.count_documents({}) == 0:
-        now = datetime.now(timezone.utc).isoformat()
-        for c in CONCERNS:
-            c["created_at"] = now
-            c["updated_at"] = now
-        await db.concerns.insert_many([dict(c) for c in CONCERNS])
-        logging.info(f"[concerns_seed] Inserted {len(CONCERNS)} concerns")
+    """Seed concerns + categories collections (idempotent — upserts new items)."""
+    now = datetime.now(timezone.utc).isoformat()
+    # Concerns — insert if missing
+    for c in CONCERNS:
+        existing = await db.concerns.find_one({"slug": c["slug"]})
+        if not existing:
+            doc = dict(c)
+            doc["created_at"] = now
+            doc["updated_at"] = now
+            await db.concerns.insert_one(doc)
 
-    # Categories
-    if await db.categories.count_documents({}) == 0:
-        now = datetime.now(timezone.utc).isoformat()
-        for c in CATEGORIES:
-            c["created_at"] = now
-            c["updated_at"] = now
-        await db.categories.insert_many([dict(c) for c in CATEGORIES])
-        logging.info(f"[concerns_seed] Inserted {len(CATEGORIES)} categories")
+    # Categories — insert if missing (so new sub-cats get added on re-seed)
+    for c in CATEGORIES:
+        existing = await db.categories.find_one({"slug": c["slug"]})
+        if not existing:
+            doc = dict(c)
+            doc["created_at"] = now
+            doc["updated_at"] = now
+            await db.categories.insert_one(doc)
 
 
 async def seed_extra_products(db):
@@ -398,12 +574,51 @@ async def backfill_existing_product_concerns(db):
         logging.info(f"[concerns_seed] Backfilled concerns on {updated} existing products")
 
 
+async def backfill_product_niches(db):
+    """Set `niche` field on every known product (idempotent — always sets to canonical value)."""
+    updated = 0
+    for slug, niche in PRODUCT_NICHES.items():
+        result = await db.products.update_one(
+            {"slug": slug},
+            {"$set": {"niche": niche, "updated_at": datetime.now(timezone.utc).isoformat()}}
+        )
+        if result.modified_count:
+            updated += 1
+    if updated:
+        logging.info(f"[concerns_seed] Backfilled niche on {updated} products")
+    # Also backfix wrongly-categorised cosmetic products to new sub-cats
+    cat_fixes = {
+        "lip-cheek-tint": "lipstick",
+        "tinted-lip-balm-spf": "lipstick",
+        "brow-definer-pencil": "brow",
+    }
+    for slug, cat in cat_fixes.items():
+        await db.products.update_one(
+            {"slug": slug, "category": "cosmetics-makeup"},
+            {"$set": {"category": cat}}
+        )
+
+
+async def seed_niches(db):
+    """Seed niches collection (idempotent)."""
+    if await db.niches.count_documents({}) == 0:
+        now = datetime.now(timezone.utc).isoformat()
+        for n in NICHES:
+            n["created_at"] = now
+            n["updated_at"] = now
+            n["is_active"] = True
+        await db.niches.insert_many([dict(n) for n in NICHES])
+        logging.info(f"[concerns_seed] Inserted {len(NICHES)} niches")
+
+
 async def run_concerns_seed(db):
     """Run all concerns/categories/products seed (idempotent)."""
     try:
         await seed_concerns_and_categories(db)
         await seed_extra_products(db)
         await backfill_existing_product_concerns(db)
+        await backfill_product_niches(db)
+        await seed_niches(db)
         logging.info("[concerns_seed] All concerns/categories/products seed completed")
     except Exception as e:
         logging.error(f"[concerns_seed] Failed: {e}", exc_info=True)

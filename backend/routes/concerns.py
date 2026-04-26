@@ -54,6 +54,13 @@ async def list_concerns():
     return items
 
 
+@router.get("/niches")
+async def list_niches():
+    """Public: List all active niches (top-level 3-pill: anti-aging / skincare / cosmetics)"""
+    items = await db.niches.find({"is_active": True}, {"_id": 0}).sort("sort_order", 1).to_list(20)
+    return items
+
+
 @router.get("/concerns/{slug}")
 async def get_concern_with_products(slug: str):
     """Public: Get a concern + all products that target it"""

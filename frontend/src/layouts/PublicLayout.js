@@ -1,5 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Navigation from '../components/Navigation';
+import NicheSwitcher from '../components/NicheSwitcher';
 import Footer from '../components/Footer';
 import WhatsAppButton from '../components/WhatsAppButton';
 import { useTracking } from '../providers/TrackingProvider';
@@ -44,6 +45,9 @@ function PublicLayout({ children }) {
     <div className="app-container min-h-screen">
       {/* Navigation - always visible */}
       <Navigation />
+
+      {/* Top 3-pill niche switcher (Anti-Aging / Skincare / Cosmetics) */}
+      <NicheSwitcher />
       
       {/* Main content */}
       <main>

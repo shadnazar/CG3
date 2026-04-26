@@ -59,6 +59,7 @@ class ProductUpdate(BaseModel):
     sort_order: Optional[int] = None
     category: Optional[str] = None
     concerns: Optional[List[str]] = None
+    niche: Optional[str] = None
     # TBL / Preorder
     is_to_be_launched: Optional[bool] = None
     launch_date: Optional[str] = None  # ISO date string
@@ -72,6 +73,7 @@ class ProductCreate(BaseModel):
     description: str = ""
     category: str = "skincare"
     concerns: List[str] = []
+    niche: str = "anti-aging"  # 'anti-aging' | 'skincare' | 'cosmetics'
     key_ingredients: str = ""
     ingredients_full: str = ""
     benefits: List[str] = []
@@ -93,9 +95,20 @@ class ProductCreate(BaseModel):
 
 
 @router.get("/products")
-async def get_all_products(active_only: bool = Query(True)):
-    """Public: Get all active products (with TBL auto-flip)"""
+async def get_all_products(
+    active_only: bool = Query(True),
+    niche: Optional[str] = Query(None),
+    category: Optional[str] = Query(None),
+    concern: Optional[str] = Query(None),
+):
+    """Public: Get all active products (with TBL auto-flip), optionally filter by niche/category/concern"""
     query = {"is_active": True} if active_only else {}
+    if niche:
+        query["niche"] = niche
+    if category:
+        query["category"] = category
+    if concern:
+        query["concerns"] = concern
     products = await db.products.find(query, {"_id": 0}).sort("sort_order", 1).to_list(100)
     # Auto-flip TBL → launched on read if launch_date passed
     now = datetime.now(timezone.utc)

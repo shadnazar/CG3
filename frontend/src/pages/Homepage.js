@@ -5,7 +5,6 @@ import axios from 'axios';
 import { useTracking } from '../providers/TrackingProvider';
 import DermatologistSection from '../components/DermatologistSection';
 import HeroCarousel from '../components/HeroCarousel';
-import ConcernCategoryHub, { ShopByConcern, ShopByCategory } from '../components/ConcernCategoryHub';
 import { playCartSound } from '../utils/cartSound';
 
 const API = process.env.REACT_APP_BACKEND_URL;
@@ -145,9 +144,6 @@ function Homepage() {
         </section>
       )}
 
-      {/* Flipkart-style horizontal concern tabs (For You / Acne / Anti-Aging / ...) */}
-      <ConcernCategoryHub />
-
       {/* Intro / Featured */}
       <section className="relative overflow-hidden" data-testid="hero-section">
         <div className="absolute inset-0 bg-gradient-to-br from-stone-50 via-green-50/20 to-white" />
@@ -210,12 +206,6 @@ function Homepage() {
           </div>
         </div>
       </section>
-
-      {/* Problem-based: Shop by Concern (Acne, Dullness, Pigmentation, Anti-Aging, ...) */}
-      <ShopByConcern />
-
-      {/* Form-based: Shop by Category (Cleansers, Serums, Moisturizers, Sunscreens, Eye Care + Cosmetics & Makeup) */}
-      <ShopByCategory />
 
       {/* Complete Kit — PREMIUM brand-aligned design (homepage) */}
       {kit && (

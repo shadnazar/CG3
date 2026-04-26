@@ -13,6 +13,8 @@ const ShopPage = lazy(() => import('./pages/ShopPage'));
 const CartPage = lazy(() => import('./pages/CartPage'));
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
 const ConcernCategoryPage = lazy(() => import('./pages/ConcernCategoryPage'));
+const SkincareHome = lazy(() => import('./pages/SkincareHome'));
+const CosmeticsHome = lazy(() => import('./pages/CosmeticsHome'));
 
 // Lazy loaded public pages (loaded on demand)
 const OrderSuccessPage = lazy(() => import('./pages/OrderSuccessPage'));
@@ -220,6 +222,12 @@ function App() {
               <Route path="/" element={<PublicLayout><Homepage /></PublicLayout>} />
               <Route path="/shop" element={
                 <PublicLayout><Suspense fallback={<PageLoader />}><ShopPage /></Suspense></PublicLayout>
+              } />
+              <Route path="/skincare" element={
+                <PublicLayout><Suspense fallback={<PageLoader />}><SkincareHome /></Suspense></PublicLayout>
+              } />
+              <Route path="/cosmetics" element={
+                <PublicLayout><Suspense fallback={<PageLoader />}><CosmeticsHome /></Suspense></PublicLayout>
               } />
               <Route path="/concern/:slug" element={
                 <PublicLayout><Suspense fallback={<PageLoader />}><ConcernCategoryPage mode="concern" /></Suspense></PublicLayout>
