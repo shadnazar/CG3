@@ -255,7 +255,7 @@ function AdminDashboard() {
             <Globe size={20} /> Landing Pages
           </Link>
           
-          <Link to="/admin/products" className="flex items-center gap-3 px-4 py-3 text-emerald-600 hover:bg-emerald-50 rounded-xl" data-testid="nav-products">
+          <Link to="/admin/products" className="flex items-center gap-3 px-4 py-3 text-green-600 hover:bg-green-50 rounded-xl" data-testid="nav-products">
             <Package size={20} /> Products
           </Link>
           <Link to="/admin/retention" className="flex items-center gap-3 px-4 py-3 text-cyan-600 hover:bg-cyan-50 rounded-xl" data-testid="nav-retention">
@@ -358,7 +358,7 @@ function AdminDashboard() {
           
           {/* New Order Alert Banner */}
           {newOrders.length > 0 && (
-            <div className="mb-6 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-2xl p-4 flex items-center justify-between animate-pulse">
+            <div className="mb-6 bg-gradient-to-r from-green-500 to-green-500 text-white rounded-2xl p-4 flex items-center justify-between animate-pulse">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
                   <Package size={24} />
@@ -496,7 +496,7 @@ function AdminDashboard() {
               </div>
 
               {/* Live Visitors Banner */}
-              <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-5 mb-6 text-white">
+              <div className="bg-gradient-to-r from-green-500 to-green-600 rounded-2xl p-5 mb-6 text-white">
                 <div className="flex items-center justify-between flex-wrap gap-4">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -570,7 +570,7 @@ function AdminDashboard() {
                 </div>
 
                 {/* Purchased/Conversions Card - NEW */}
-                <Link to="/admin/user-journey" className="bg-gradient-to-br from-emerald-50 to-green-50 rounded-2xl p-4 sm:p-5 border border-green-200 overflow-hidden hover:shadow-md transition-shadow" data-testid="stat-purchased">
+                <Link to="/admin/user-journey" className="bg-gradient-to-br from-green-50 to-green-50 rounded-2xl p-4 sm:p-5 border border-green-200 overflow-hidden hover:shadow-md transition-shadow" data-testid="stat-purchased">
                   <div className="flex items-center justify-between mb-3">
                     <div className="w-10 h-10 bg-green-500 rounded-xl flex items-center justify-center flex-shrink-0">
                       <CreditCard className="w-5 h-5 text-white" />

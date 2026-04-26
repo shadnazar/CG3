@@ -88,7 +88,7 @@ function LandingOrderSuccess() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-green-50 to-white">
       {/* Success Header */}
-      <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-12 text-center">
+      <div className="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-12 text-center">
         <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
           <Check className="text-green-500" size={40} />
         </div>

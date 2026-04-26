@@ -60,7 +60,7 @@ function TransformationShowcase() {
       </div>
       
       <div 
-        className="relative mx-auto overflow-hidden rounded-2xl shadow-2xl bg-gradient-to-br from-green-50 to-emerald-100 border border-green-200"
+        className="relative mx-auto overflow-hidden rounded-2xl shadow-2xl bg-gradient-to-br from-green-50 to-green-100 border border-green-200"
         style={{ height: '420px', maxWidth: '350px' }}
       >
         <div className={`absolute inset-0 transition-opacity duration-500 ease-in-out ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
@@ -281,7 +281,7 @@ function LandingHero() {
         </p>
 
         {/* Location Social Proof */}
-        <div className="mt-5 mx-auto max-w-xs bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-3">
+        <div className="mt-5 mx-auto max-w-xs bg-gradient-to-r from-green-50 to-green-50 border border-green-200 rounded-xl p-3">
           <div className="flex items-center justify-center gap-2">
             <MapPin size={16} className="text-green-600" />
             <p className="text-sm text-gray-700">

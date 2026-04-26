@@ -45,7 +45,7 @@ export const WhyChooseUsSection = memo(function WhyChooseUsSection() {
       <div className="space-y-3">
         {items.map((item) => (
           <div key={item.id} className="flex items-center gap-3 bg-white/15 backdrop-blur p-3 rounded-xl">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center flex-shrink-0 shadow-lg">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center flex-shrink-0 shadow-lg">
               <item.icon size={20} className="text-white" />
             </div>
             <div className="flex-1">
@@ -155,7 +155,7 @@ export const FinalTrustSection = memo(function FinalTrustSection() {
 export const TrustedBySection = memo(function TrustedBySection() {
   return (
     <div className="px-4 pb-32">
-      <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-100 rounded-2xl p-4 mb-20">
+      <div className="bg-gradient-to-r from-green-50 to-green-50 border border-green-100 rounded-2xl p-4 mb-20">
         <p className="text-center text-xs font-semibold text-green-700 mb-3">TRUSTED BY 10,000+ CUSTOMERS</p>
         <div className="grid grid-cols-4 gap-2">
           <div className="flex flex-col items-center text-center">
@@ -220,7 +220,7 @@ export const ActiveIngredientsSection = memo(function ActiveIngredientsSection()
   const ingredients = [
     { id: 'ing-retinol', name: 'Retinol 0.3%', desc: 'Reduces wrinkles & fine lines', color: 'from-purple-400 to-pink-400' },
     { id: 'ing-niacinamide', name: 'Niacinamide', desc: 'Brightens & evens skin tone', color: 'from-blue-400 to-cyan-400' },
-    { id: 'ing-hyaluronic', name: 'Hyaluronic Acid', desc: 'Deep hydration & plumping', color: 'from-green-400 to-emerald-400' },
+    { id: 'ing-hyaluronic', name: 'Hyaluronic Acid', desc: 'Deep hydration & plumping', color: 'from-green-400 to-green-400' },
     { id: 'ing-vitamine', name: 'Vitamin E', desc: 'Protects & nourishes skin', color: 'from-amber-400 to-orange-400' },
   ];
 

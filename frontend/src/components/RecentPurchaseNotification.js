@@ -165,7 +165,7 @@ function RecentPurchaseNotification() {
         style={{ animation: 'slideIn 0.5s ease-out forwards' }}
         data-testid="welcome-notification"
       >
-        <div className="bg-gradient-to-br from-green-500 via-emerald-500 to-teal-500 rounded-2xl shadow-2xl overflow-hidden w-[300px] text-white relative border border-green-400/30">
+        <div className="bg-gradient-to-br from-green-500 via-green-500 to-teal-500 rounded-2xl shadow-2xl overflow-hidden w-[300px] text-white relative border border-green-400/30">
           <button 
             onClick={handleDismiss}
             className="absolute top-3 right-3 w-7 h-7 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all hover:scale-110 z-10"
@@ -222,7 +222,7 @@ function RecentPurchaseNotification() {
           <X size={14} className="text-white" />
         </button>
         
-        <div className="bg-gradient-to-r from-green-500 to-emerald-500 px-4 py-2.5 pr-10 flex items-center gap-2">
+        <div className="bg-gradient-to-r from-green-500 to-green-500 px-4 py-2.5 pr-10 flex items-center gap-2">
           <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
             <CheckCircle className="w-4 h-4 text-white" />
           </div>
@@ -231,7 +231,7 @@ function RecentPurchaseNotification() {
         
         <div className="p-4">
           <div className="flex gap-4">
-            <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-100 p-1">
+            <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-green-50 to-green-50 border-2 border-green-100 p-1">
               <img 
                 src={PRODUCT_IMAGE} 
                 alt="Celesta Glow Products" 

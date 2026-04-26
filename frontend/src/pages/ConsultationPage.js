@@ -712,7 +712,7 @@ function ConsultationPage() {
   // Landing Page
   if (step === 'landing') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 pb-24">
+      <div className="min-h-screen bg-gradient-to-br from-green-50 to-green-100 pb-24">
         {/* SEO Meta Tags */}
         <Helmet>
           <title>{SEO_DATA.title}</title>
@@ -793,7 +793,7 @@ function ConsultationPage() {
 
         <div className="px-5 pt-10 pb-8 text-center">
           {/* Icon */}
-          <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+          <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
             <Sparkles className="w-10 h-10 text-white" />
           </div>
 
@@ -1130,13 +1130,13 @@ function ConsultationPage() {
   // Analyzing Screen (loading with progress)
   if (step === 'analyzing') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex flex-col items-center justify-center p-8">
+      <div className="min-h-screen bg-gradient-to-br from-green-50 to-green-100 flex flex-col items-center justify-center p-8">
         <div className="w-full max-w-sm">
           {/* Animated Logo */}
           <div className="relative w-24 h-24 mx-auto mb-8">
             <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-20" />
             <div className="absolute inset-2 bg-green-400 rounded-full animate-ping opacity-30 animation-delay-200" />
-            <div className="relative w-24 h-24 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center shadow-lg">
+            <div className="relative w-24 h-24 bg-gradient-to-br from-green-400 to-green-500 rounded-full flex items-center justify-center shadow-lg">
               <Sparkles className="w-12 h-12 text-white animate-pulse" />
             </div>
           </div>
@@ -1145,7 +1145,7 @@ function ConsultationPage() {
           <div className="mb-6">
             <div className="h-3 bg-white rounded-full overflow-hidden shadow-inner">
               <div 
-                className="h-full bg-gradient-to-r from-green-400 to-emerald-500 rounded-full transition-all duration-500 ease-out"
+                className="h-full bg-gradient-to-r from-green-400 to-green-500 rounded-full transition-all duration-500 ease-out"
                 style={{ width: `${analyzeProgress}%` }}
               />
             </div>
@@ -1185,7 +1185,7 @@ function ConsultationPage() {
     return (
       <div className="min-h-screen bg-gray-50 pb-32">
         {/* Header */}
-        <div className="bg-gradient-to-br from-green-500 to-emerald-600 text-white px-5 py-8 text-center">
+        <div className="bg-gradient-to-br from-green-500 to-green-600 text-white px-5 py-8 text-center">
           <h1 className="text-2xl font-bold mb-2">{t.resultTitle}</h1>
           <p className="text-green-100">Based on your responses</p>
         </div>
@@ -1448,7 +1448,7 @@ function ConsultationPage() {
           </div>
 
           {/* Product Recommendation - Highlighted */}
-          <div className="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-5 text-white">
+          <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-5 text-white">
             <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
               <Star className="w-5 h-5" />
               {t.productRec}

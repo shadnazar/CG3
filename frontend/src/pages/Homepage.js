@@ -121,15 +121,15 @@ function Homepage() {
           autoplayMs={settings.carousel_autoplay_ms || 2000}
         />
       ) : (
-        <section className="relative w-full overflow-hidden bg-gradient-to-br from-emerald-50 via-stone-50 to-amber-50" data-testid="hero-skeleton" aria-busy="true">
+        <section className="relative w-full overflow-hidden bg-gradient-to-br from-green-50 via-stone-50 to-amber-50" data-testid="hero-skeleton" aria-busy="true">
           <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9] lg:aspect-[24/9] max-h-[640px]">
             <div className="absolute inset-0 flex items-center">
               <div className="max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-12">
                 <div className="max-w-md sm:max-w-lg lg:max-w-xl">
-                  <div className="font-heading text-2xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-emerald-900/90">
+                  <div className="font-heading text-2xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-green-900/90">
                     Clinically Proven<br />Anti-Aging Skincare
                   </div>
-                  <p className="mt-2 sm:mt-4 text-sm sm:text-base lg:text-lg text-emerald-900/70">
+                  <p className="mt-2 sm:mt-4 text-sm sm:text-base lg:text-lg text-green-900/70">
                     Visible results in 4 weeks · Dermatologist tested · Made for Indian skin
                   </p>
                   <div className="mt-4 sm:mt-6 inline-flex items-center gap-2 bg-green-600 text-white font-bold px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-sm sm:text-base shadow-lg shadow-green-900/20">
@@ -185,7 +185,7 @@ function Homepage() {
             <div className="hidden lg:flex items-center justify-center">
               {/* Editable landscape feature banner — admin sets via Site Settings > Homepage Feature Image */}
               <Link to="/shop" className="block w-full" data-testid="feature-banner-link">
-                <div className="relative w-full rounded-[28px] overflow-hidden shadow-2xl shadow-emerald-900/10 ring-1 ring-emerald-100 group bg-gradient-to-br from-emerald-50 to-amber-50">
+                <div className="relative w-full rounded-[28px] overflow-hidden shadow-2xl shadow-green-900/10 ring-1 ring-green-100 group bg-gradient-to-br from-green-50 to-amber-50">
                   <div className="relative w-full aspect-[16/10]">
                     {settings.homepage_feature_image ? (
                       <img
@@ -196,7 +196,7 @@ function Homepage() {
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <Sparkles className="w-20 h-20 text-emerald-200" />
+                        <Sparkles className="w-20 h-20 text-green-200" />
                       </div>
                     )}
                   </div>
@@ -211,19 +211,19 @@ function Homepage() {
       {kit && (
         <section className="relative py-12 sm:py-16 overflow-hidden" data-testid="complete-kit-section">
           {/* Brand backdrop — soft cream + emerald wash */}
-          <div className="absolute inset-0 bg-gradient-to-br from-stone-50 via-emerald-50/40 to-amber-50/30" />
-          <div className="absolute inset-0 opacity-50" style={{ backgroundImage: 'radial-gradient(circle at 15% 25%, rgba(16,185,129,0.12) 0%, transparent 45%), radial-gradient(circle at 85% 75%, rgba(250,204,21,0.10) 0%, transparent 45%)' }} />
+          <div className="absolute inset-0 bg-gradient-to-br from-stone-50 via-green-50/40 to-amber-50/30" />
+          <div className="absolute inset-0 opacity-50" style={{ backgroundImage: 'radial-gradient(circle at 15% 25%, rgba(34,197,94,0.12) 0%, transparent 45%), radial-gradient(circle at 85% 75%, rgba(250,204,21,0.10) 0%, transparent 45%)' }} />
 
           <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
             {/* Section eyebrow */}
             <div className="text-center mb-8">
               <div className="inline-flex items-center gap-2 mb-3">
-                <span className="h-px w-10 bg-emerald-600/40" />
-                <span className="text-[11px] tracking-[0.4em] text-emerald-700 font-bold">SIGNATURE BUNDLE</span>
-                <span className="h-px w-10 bg-emerald-600/40" />
+                <span className="h-px w-10 bg-green-600/40" />
+                <span className="text-[11px] tracking-[0.4em] text-green-700 font-bold">SIGNATURE BUNDLE</span>
+                <span className="h-px w-10 bg-green-600/40" />
               </div>
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 leading-tight">
-                The Complete <span className="italic text-emerald-700">Anti-Aging</span> Ritual
+                The Complete <span className="italic text-green-700">Anti-Aging</span> Ritual
               </h2>
               <p className="text-sm sm:text-base text-gray-500 mt-2.5 max-w-xl mx-auto">
                 All 5 clinically-formulated essentials. Save up to {kit.discount_percent}%.
@@ -231,15 +231,15 @@ function Homepage() {
             </div>
 
             {/* Brand-aligned card */}
-            <div className="relative rounded-[28px] overflow-hidden bg-white ring-1 ring-emerald-100 shadow-2xl shadow-emerald-900/[0.08]">
+            <div className="relative rounded-[28px] overflow-hidden bg-white ring-1 ring-green-100 shadow-2xl shadow-green-900/[0.08]">
               {/* Top status bar */}
-              <div className="flex items-center justify-between px-5 sm:px-7 py-3 border-b border-emerald-50 bg-gradient-to-r from-emerald-50/60 via-amber-50/30 to-transparent">
+              <div className="flex items-center justify-between px-5 sm:px-7 py-3 border-b border-green-50 bg-gradient-to-r from-green-50/60 via-amber-50/30 to-transparent">
                 <div className="flex items-center gap-2">
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-600" />
                   </span>
-                  <span className="text-[11px] tracking-widest text-emerald-800 font-bold">BEST SELLER · LIMITED STOCK</span>
+                  <span className="text-[11px] tracking-widest text-green-800 font-bold">BEST SELLER · LIMITED STOCK</span>
                 </div>
                 <div className="flex items-center gap-1">
                   {[1,2,3,4,5].map(i => <Star key={i} size={13} className="fill-amber-400 text-amber-400" />)}
@@ -249,14 +249,14 @@ function Homepage() {
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                 {/* LEFT — Image */}
-                <div className="lg:col-span-7 relative bg-gradient-to-br from-emerald-50/50 via-white to-amber-50/40 p-6 sm:p-8 lg:p-10 flex items-center justify-center">
+                <div className="lg:col-span-7 relative bg-gradient-to-br from-green-50/50 via-white to-amber-50/40 p-6 sm:p-8 lg:p-10 flex items-center justify-center">
                   <div className="absolute top-5 left-5 sm:top-7 sm:left-7 z-10">
                     <div className="bg-amber-400 text-amber-950 font-black text-xs sm:text-sm px-3 py-1.5 rounded-full shadow-lg shadow-amber-900/20 tracking-wide">
                       SAVE ₹{(kit.mrp_total - kit.combo_prepaid_price)?.toLocaleString()}
                     </div>
                   </div>
                   <div className="absolute top-5 right-5 sm:top-7 sm:right-7 z-10">
-                    <div className="bg-emerald-700 text-white text-[10px] sm:text-xs font-bold px-3 py-1.5 rounded-full shadow-lg tracking-wide">
+                    <div className="bg-green-700 text-white text-[10px] sm:text-xs font-bold px-3 py-1.5 rounded-full shadow-lg tracking-wide">
                       −{kit.discount_percent}% OFF
                     </div>
                   </div>
@@ -269,8 +269,8 @@ function Homepage() {
                         {kit.product_slugs?.slice(0,5).map((slug, i) => {
                           const p = products.find(pr => pr.slug === slug);
                           return (
-                            <div key={slug} className={`bg-white rounded-2xl shadow-xl shadow-emerald-900/10 ring-1 ring-emerald-100 p-3 aspect-square flex items-center justify-center ${i === 0 ? 'col-span-2 row-span-2' : ''}`}>
-                              {p?.images?.[0] ? <img src={p.images[0]} alt={p.short_name} className="w-full h-full object-contain" /> : <Sparkles className="w-8 h-8 text-emerald-300" />}
+                            <div key={slug} className={`bg-white rounded-2xl shadow-xl shadow-green-900/10 ring-1 ring-green-100 p-3 aspect-square flex items-center justify-center ${i === 0 ? 'col-span-2 row-span-2' : ''}`}>
+                              {p?.images?.[0] ? <img src={p.images[0]} alt={p.short_name} className="w-full h-full object-contain" /> : <Sparkles className="w-8 h-8 text-green-300" />}
                             </div>
                           );
                         })}
@@ -280,12 +280,12 @@ function Homepage() {
                 </div>
 
                 {/* RIGHT — Details (cream tint background for premium feel) */}
-                <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-900 text-white relative">
+                <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 bg-gradient-to-br from-green-900 via-green-800 to-green-900 text-white relative">
                   {/* Subtle gold dust */}
                   <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(250,204,21,0.25) 0%, transparent 40%)' }} />
                   <div className="relative">
                     <h3 className="font-heading text-2xl sm:text-3xl font-black leading-tight">{kit.name}</h3>
-                    <p className="text-sm text-emerald-100/80 mt-2 leading-relaxed">{kit.description}</p>
+                    <p className="text-sm text-green-100/80 mt-2 leading-relaxed">{kit.description}</p>
 
                     {/* Included list */}
                     <div className="mt-5 space-y-2.5">
@@ -298,7 +298,7 @@ function Homepage() {
                               {p.images?.[0] ? <img src={p.images[0]} alt="" className="w-7 h-7 object-contain" /> : <Sparkles size={12} className="text-amber-300" />}
                             </div>
                             <span className="text-sm text-white/95 font-medium flex-1 truncate">{p.short_name}</span>
-                            <span className="text-xs text-emerald-200/60 line-through">₹{p.mrp}</span>
+                            <span className="text-xs text-green-200/60 line-through">₹{p.mrp}</span>
                           </div>
                         ) : null;
                       })}
@@ -316,7 +316,7 @@ function Homepage() {
                     {/* CTA */}
                     <button
                       onClick={() => handleAddCombo(kit.combo_id)}
-                      className="group/btn mt-5 w-full relative overflow-hidden bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black py-4 rounded-2xl text-sm tracking-wide shadow-2xl shadow-amber-900/20 transition-all hover:shadow-amber-400/30 hover:-translate-y-0.5 flex items-center justify-center gap-2"
+                      className="group/btn mt-5 w-full relative overflow-hidden bg-amber-400 hover:bg-amber-300 text-green-950 font-black py-4 rounded-2xl text-sm tracking-wide shadow-2xl shadow-amber-900/20 transition-all hover:shadow-amber-400/30 hover:-translate-y-0.5 flex items-center justify-center gap-2"
                       data-testid="add-complete-kit"
                     >
                       <ShoppingCart size={18} />
@@ -325,7 +325,7 @@ function Homepage() {
                     </button>
 
                     {/* Trust line */}
-                    <div className="mt-4 flex items-center justify-center gap-4 text-[11px] text-emerald-100/70">
+                    <div className="mt-4 flex items-center justify-center gap-4 text-[11px] text-green-100/70">
                       <span className="flex items-center gap-1"><Truck size={11} /> Free shipping</span>
                       <span className="flex items-center gap-1"><Shield size={11} /> 30-day return</span>
                       <span className="flex items-center gap-1"><Check size={11} /> COD avail.</span>
@@ -339,16 +339,16 @@ function Homepage() {
       )}
 
       {/* Volume Discount Banner */}
-      <div className="bg-gradient-to-r from-emerald-700 to-emerald-800 text-white py-2.5 px-4 text-center">
+      <div className="bg-gradient-to-r from-green-700 to-green-800 text-white py-2.5 px-4 text-center">
         <p className="text-xs sm:text-xs font-bold">Add More, Save More! <span className="font-normal opacity-90">2 items = additional 5% OFF | 3 items = additional 10% OFF | 4+ items = additional 15% OFF</span></p>
       </div>
 
       {/* Products */}
       <section className="max-w-7xl mx-auto px-4 py-8 sm:py-12" data-testid="products-section">
         <div className="text-center mb-6">
-          <p className="text-[11px] font-bold text-emerald-700 uppercase tracking-[0.25em] mb-1">Our Range</p>
+          <p className="text-[11px] font-bold text-green-700 uppercase tracking-[0.25em] mb-1">Our Range</p>
           <h2 className="font-heading text-2xl sm:text-3xl font-black text-gray-900">Shop Individual Products</h2>
-          <div className="w-12 h-0.5 bg-emerald-600 mx-auto mt-2.5 rounded-full" />
+          <div className="w-12 h-0.5 bg-green-600 mx-auto mt-2.5 rounded-full" />
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
           {products.map(product => {
@@ -356,28 +356,28 @@ function Homepage() {
             const piecesLeft = Math.floor(Math.random() * 20) + 5;
             const viewing = Math.floor(Math.random() * 20) + 8;
             return (
-            <div key={product.slug} className="group bg-white rounded-2xl ring-1 ring-emerald-50 hover:ring-emerald-200 overflow-hidden hover:shadow-2xl hover:shadow-emerald-900/[0.08] hover:-translate-y-1 transition-all duration-300" data-testid={`product-card-${product.slug}`}>
-              {product.badge && <div className={`text-[11px] font-bold px-3 py-1.5 text-center tracking-wide ${product.badge === 'Bestseller' ? 'bg-amber-400 text-amber-950' : product.badge === 'New Launch' ? 'bg-emerald-700 text-white' : 'bg-emerald-50 text-emerald-700'}`}>{product.badge.toUpperCase()}</div>}
+            <div key={product.slug} className="group bg-white rounded-2xl ring-1 ring-green-50 hover:ring-green-200 overflow-hidden hover:shadow-2xl hover:shadow-green-900/[0.08] hover:-translate-y-1 transition-all duration-300" data-testid={`product-card-${product.slug}`}>
+              {product.badge && <div className={`text-[11px] font-bold px-3 py-1.5 text-center tracking-wide ${product.badge === 'Bestseller' ? 'bg-amber-400 text-amber-950' : product.badge === 'New Launch' ? 'bg-green-700 text-white' : 'bg-green-50 text-green-700'}`}>{product.badge.toUpperCase()}</div>}
               <Link to={`/product/${product.slug}`} className="block">
-                <div className="aspect-square bg-gradient-to-br from-stone-50 to-emerald-50/40 flex items-center justify-center p-4 group-hover:scale-105 transition-transform duration-500">
-                  {product.images?.[0] ? <img src={product.images[0]} alt="" className="w-full h-full object-contain" /> : <Sparkles className="w-10 h-10 text-emerald-200" />}
+                <div className="aspect-square bg-gradient-to-br from-stone-50 to-green-50/40 flex items-center justify-center p-4 group-hover:scale-105 transition-transform duration-500">
+                  {product.images?.[0] ? <img src={product.images[0]} alt="" className="w-full h-full object-contain" /> : <Sparkles className="w-10 h-10 text-green-200" />}
                 </div>
               </Link>
               {/* Live activity strip */}
               <div className="bg-amber-50/70 border-y border-amber-100 px-2 py-1.5 flex items-center justify-around text-[10px] font-semibold gap-1">
                 <span className="text-amber-800 flex items-center gap-0.5"><Sparkles size={10} className="text-amber-500" /> {viewing} viewing</span>
-                <span className="text-emerald-800 flex items-center gap-0.5"><Check size={10} className="text-emerald-600" /> {orders} sold</span>
+                <span className="text-green-800 flex items-center gap-0.5"><Check size={10} className="text-green-600" /> {orders} sold</span>
                 <span className="text-rose-700 flex items-center gap-0.5"><Clock size={10} className="text-rose-500" /> {piecesLeft} left</span>
               </div>
               <div className="p-3">
-                <Link to={`/product/${product.slug}`}><h3 className="font-bold text-gray-900 text-sm leading-tight mb-1 group-hover:text-emerald-700 line-clamp-2 transition-colors">{product.short_name}</h3></Link>
+                <Link to={`/product/${product.slug}`}><h3 className="font-bold text-gray-900 text-sm leading-tight mb-1 group-hover:text-green-700 line-clamp-2 transition-colors">{product.short_name}</h3></Link>
                 <p className="text-xs text-gray-400 line-clamp-1 mb-1">{product.key_ingredients}</p>
                 <p className="text-xs text-gray-400 mb-1.5">{product.size}</p>
                 {/* Price */}
                 <div className="flex items-baseline gap-2 mb-1">
                   <span className="text-xs text-gray-400 line-through">₹{product.mrp}</span>
                   <span className="text-lg font-black text-gray-900">₹{product.prepaid_price}</span>
-                  <span className="text-xs font-bold text-emerald-700">{product.discount_percent}% Off</span>
+                  <span className="text-xs font-bold text-green-700">{product.discount_percent}% Off</span>
                 </div>
                 {/* Coupon — brand amber */}
                 <div className="bg-amber-50 border border-amber-200/80 rounded-lg px-2 py-1.5 mb-2 flex items-center gap-1.5">
@@ -389,7 +389,7 @@ function Homepage() {
                   <div className="flex">{[1,2,3,4,5].map(i => <Star key={i} size={11} className={i <= Math.floor(product.rating) ? 'fill-amber-400 text-amber-400' : 'text-gray-200'} />)}</div>
                   <span className="text-xs text-gray-500 font-medium">({product.reviews_count?.toLocaleString()})</span>
                 </div>
-                <button onClick={(e) => { e.preventDefault(); handleAddToCart(product.slug); }} className="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 rounded-xl transition-all shadow-sm hover:shadow-md hover:shadow-emerald-900/10 flex items-center justify-center gap-1.5" data-testid={`add-to-cart-${product.slug}`}>
+                <button onClick={(e) => { e.preventDefault(); handleAddToCart(product.slug); }} className="w-full bg-green-700 hover:bg-green-800 text-white text-xs font-bold py-2.5 rounded-xl transition-all shadow-sm hover:shadow-md hover:shadow-green-900/10 flex items-center justify-center gap-1.5" data-testid={`add-to-cart-${product.slug}`}>
                   <ShoppingCart size={14} /> Add to Cart
                 </button>
               </div>
@@ -404,7 +404,7 @@ function Homepage() {
         <section className="bg-stone-50 py-8 sm:py-12" data-testid="combos-section">
           <div className="max-w-7xl mx-auto px-4">
             <div className="text-center mb-5">
-              <p className="text-[11px] font-bold text-emerald-700 uppercase tracking-[0.25em] mb-1">Bundle & Save</p>
+              <p className="text-[11px] font-bold text-green-700 uppercase tracking-[0.25em] mb-1">Bundle & Save</p>
               <h2 className="font-heading text-xl sm:text-2xl font-black text-gray-900">More Deals</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

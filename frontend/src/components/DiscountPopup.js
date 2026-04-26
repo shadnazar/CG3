@@ -136,7 +136,7 @@ function DiscountPopup({ sessionId, currentPage, onClose }) {
         {!success ? (
           <>
             {/* Header */}
-            <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-6 text-white text-center relative">
+            <div className="bg-gradient-to-r from-green-500 to-green-600 p-6 text-white text-center relative">
               <button 
                 onClick={handleClose}
                 className="absolute top-3 right-3 text-white/80 hover:text-white"

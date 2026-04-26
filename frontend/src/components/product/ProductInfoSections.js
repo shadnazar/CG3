@@ -106,7 +106,7 @@ export const AntiAgingBenefits = () => {
 
 // Age Regression Score
 export const AgeRegressionScore = () => (
-  <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-5 mb-5">
+  <div className="bg-gradient-to-r from-green-50 to-green-50 border border-green-200 rounded-2xl p-5 mb-5">
     <div className="flex items-center justify-between">
       <div>
         <p className="text-xs text-green-600 font-medium mb-1">DERMATOLOGIST APPROVED</p>

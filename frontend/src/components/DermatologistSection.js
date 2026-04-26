@@ -19,7 +19,7 @@ const DERMATOLOGISTS = [
     credentials: "MBBS, DVD, DNB",
     specialty: "Clinical Dermatology",
     experience: "15 years",
-    color: "from-emerald-500 to-teal-600",
+    color: "from-green-500 to-teal-600",
     quote: "The molecular weight of Hyaluronic Acid penetrates deeper than standard formulations. Visible hydration within days.",
     ingredient: "Hyaluronic Acid"
   },

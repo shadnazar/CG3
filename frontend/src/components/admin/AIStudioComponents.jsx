@@ -80,7 +80,7 @@ export const AutoGenerateSection = memo(function AutoGenerateSection({
 }) {
   return (
     <div className="space-y-6">
-      <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-6 text-white">
+      <div className="bg-gradient-to-r from-green-500 to-green-600 rounded-2xl p-6 text-white">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
             <Zap className="w-6 h-6" />

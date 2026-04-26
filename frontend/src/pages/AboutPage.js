@@ -42,7 +42,7 @@ function AboutPage() {
 
         {/* Mission & Values */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
-          <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border border-green-200">
+          <div className="bg-gradient-to-br from-green-50 to-green-50 rounded-2xl p-6 border border-green-200">
             <div className="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mb-4">
               <Heart className="w-6 h-6 text-white" />
             </div>
@@ -113,7 +113,7 @@ function AboutPage() {
         </div>
 
         {/* CTA */}
-        <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-6 md:p-8 text-center text-white">
+        <div className="bg-gradient-to-r from-green-500 to-green-600 rounded-2xl p-6 md:p-8 text-center text-white">
           <h3 className="text-2xl font-bold mb-3">Ready to Transform Your Skin?</h3>
           <p className="text-green-100 mb-6">Join 50,000+ happy customers and start your anti-aging journey today.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">

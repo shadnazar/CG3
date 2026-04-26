@@ -64,8 +64,8 @@ function AdminRetention() {
           <p className="text-gray-500 text-sm">Follow up with customers after purchase</p>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => setDays(15)} className={`px-4 py-2 rounded-xl text-sm font-medium ${days === 15 ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-600'}`}>15 Days</button>
-          <button onClick={() => setDays(30)} className={`px-4 py-2 rounded-xl text-sm font-medium ${days === 30 ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-600'}`}>30 Days</button>
+          <button onClick={() => setDays(15)} className={`px-4 py-2 rounded-xl text-sm font-medium ${days === 15 ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-600'}`}>15 Days</button>
+          <button onClick={() => setDays(30)} className={`px-4 py-2 rounded-xl text-sm font-medium ${days === 30 ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-600'}`}>30 Days</button>
           <button onClick={fetchCustomers} className="p-2 hover:bg-gray-100 rounded-xl"><RefreshCw size={18} /></button>
         </div>
       </div>
@@ -132,7 +132,7 @@ function AdminRetention() {
             </div>
             <textarea value={noteText} onChange={e => setNoteText(e.target.value)} placeholder="Add notes..." className="w-full px-3 py-2 border rounded-xl text-sm mb-4" rows={3} />
             <div className="flex gap-2">
-              <button onClick={saveNote} className="flex-1 bg-emerald-600 text-white font-bold py-2 rounded-xl">Save</button>
+              <button onClick={saveNote} className="flex-1 bg-green-600 text-white font-bold py-2 rounded-xl">Save</button>
               <button onClick={() => setNoteModal(null)} className="flex-1 bg-gray-200 text-gray-700 font-bold py-2 rounded-xl">Cancel</button>
             </div>
           </div>

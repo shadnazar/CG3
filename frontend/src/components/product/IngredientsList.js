@@ -45,7 +45,7 @@ function IngredientsList() {
   return (
     <div className="mb-6">
       <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <span className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+        <span className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center">
           <Sparkles size={16} className="text-white" />
         </span>
         Powerful Active Ingredients

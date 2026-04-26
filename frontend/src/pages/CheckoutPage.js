@@ -88,7 +88,7 @@ function CheckoutPage() {
             catch { alert('Payment verification failed'); setSubmitting(false); }
           },
           prefill: { name: formData.name, contact: formData.phone, email: formData.email },
-          theme: { color: '#059669' }
+          theme: { color: '#16a34a' }
         };
         const rzp = new window.Razorpay(options); rzp.open();
         rzp.on('payment.failed', () => { alert('Payment failed.'); setSubmitting(false); });

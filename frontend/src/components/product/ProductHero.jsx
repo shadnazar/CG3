@@ -91,7 +91,7 @@ export const ProductInfoHeader = memo(function ProductInfoHeader({
 // Age Regression Score Card
 export const AgeRegressionScore = memo(function AgeRegressionScore() {
   return (
-    <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-5 mb-5">
+    <div className="bg-gradient-to-r from-green-50 to-green-50 border border-green-200 rounded-2xl p-5 mb-5">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-xs text-green-600 font-medium mb-1">DERMATOLOGIST APPROVED</p>
@@ -196,8 +196,8 @@ export const IngredientsSection = memo(function IngredientsSection() {
       name: 'Vitamin E Complex', 
       benefit: 'Protects against damage', 
       detail: 'Powerful antioxidant shield',
-      gradient: 'from-green-500 to-emerald-500',
-      bgGradient: 'from-green-50 to-emerald-50',
+      gradient: 'from-green-500 to-green-500',
+      bgGradient: 'from-green-50 to-green-50',
       icon: '🛡️'
     },
   ];
@@ -205,7 +205,7 @@ export const IngredientsSection = memo(function IngredientsSection() {
   return (
     <div className="mb-6">
       <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <span className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+        <span className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center">
           <Sparkles size={16} className="text-white" />
         </span>
         Powerful Active Ingredients

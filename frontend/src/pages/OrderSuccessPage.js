@@ -154,7 +154,7 @@ function OrderSuccessPage() {
 
       {/* 🎁 Referral Section - Prominent */}
       {order.referral_code && (
-        <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl shadow-lg p-5 mb-5 text-white">
+        <div className="bg-gradient-to-r from-green-500 to-green-600 rounded-2xl shadow-lg p-5 mb-5 text-white">
           <div className="flex items-center gap-2 mb-3">
             <Gift size={24} />
             <h3 className="font-bold text-lg">Earn ₹100 - Share & Earn!</h3>

@@ -148,7 +148,7 @@ const showNotificationInternal = (message, options = {}) => {
   if (isBroadcast) {
     // Broadcast style - subtle green
     notification.style.cssText = `
-      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
       color: white;
       border-radius: 10px;
       padding: 10px 14px;
@@ -172,7 +172,7 @@ const showNotificationInternal = (message, options = {}) => {
       cursor: pointer;
       border: 1px solid rgba(0,0,0,0.05);
     `;
-    notification.innerHTML = `<span style="color:#10b981;font-size:8px;">●</span> ${DOMPurify.sanitize(message)}`;
+    notification.innerHTML = `<span style="color:#22c55e;font-size:8px;">●</span> ${DOMPurify.sanitize(message)}`;
   }
   
   if (isBroadcast) {

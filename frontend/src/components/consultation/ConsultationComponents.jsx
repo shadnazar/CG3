@@ -280,7 +280,7 @@ export const PhoneInputSection = memo(function PhoneInputSection({
     <div className="min-h-screen bg-white">
       <div className="px-5 py-8">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mb-4">
+          <div className="w-16 h-16 mx-auto bg-gradient-to-br from-green-400 to-green-500 rounded-full flex items-center justify-center mb-4">
             <Phone className="w-8 h-8 text-white" />
           </div>
           <h2 className="text-xl font-bold text-gray-900 mb-2">{t.phoneTitle}</h2>
@@ -354,7 +354,7 @@ export const AnalyzingSection = memo(function AnalyzingSection({
 // Result Section Components
 export const AgingScoreCard = memo(function AgingScoreCard({ score, level, t }) {
   const getColor = () => {
-    if (score <= 3) return 'from-green-400 to-emerald-500';
+    if (score <= 3) return 'from-green-400 to-green-500';
     if (score <= 6) return 'from-yellow-400 to-orange-500';
     return 'from-red-400 to-pink-500';
   };
@@ -400,7 +400,7 @@ export const ProductRecommendation = memo(function ProductRecommendation({
   onDownloadPdf
 }) {
   return (
-    <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-5 text-white">
+    <div className="bg-gradient-to-r from-green-500 to-green-600 rounded-2xl p-5 text-white">
       <h3 className="font-bold text-lg mb-3">{t.productRec}</h3>
       <p className="text-green-100 text-sm mb-4">
         Based on your skin analysis, Celesta Glow's Complete Anti-Aging Kit is perfect for you.

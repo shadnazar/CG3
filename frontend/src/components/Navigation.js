@@ -64,7 +64,7 @@ function Navigation() {
             <Link to="/cart" className="p-2 relative" data-testid="cart-button" aria-label="Cart">
               <ShoppingCart size={22} className="text-gray-900" />
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-emerald-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center">{cartCount}</span>
+                <span className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-green-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center">{cartCount}</span>
               )}
             </Link>
           </div>
@@ -74,7 +74,7 @@ function Navigation() {
         <div className="hidden lg:flex items-center justify-between max-w-7xl mx-auto px-6 xl:px-8 h-16">
           <Link to="/" className="flex items-baseline gap-2 flex-shrink-0 whitespace-nowrap" data-testid="logo-link-desktop">
             <span className="font-heading text-[26px] font-black tracking-[0.22em] text-gray-900 leading-none">CELESTA</span>
-            <span className="font-heading text-[26px] font-light tracking-[0.22em] text-emerald-700 leading-none">GLOW</span>
+            <span className="font-heading text-[26px] font-light tracking-[0.22em] text-green-700 leading-none">GLOW</span>
           </Link>
           <nav className="flex items-center gap-1">
             {navLinks.map(link => (
@@ -101,7 +101,7 @@ function Navigation() {
             <Link to="/cart" className="p-2.5 relative rounded-full hover:bg-gray-50" data-testid="cart-button-desktop" aria-label="Cart">
               <ShoppingCart size={20} className="text-gray-900" />
               {cartCount > 0 && (
-                <span className="absolute top-0 right-0 w-5 h-5 bg-emerald-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center">{cartCount}</span>
+                <span className="absolute top-0 right-0 w-5 h-5 bg-green-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center">{cartCount}</span>
               )}
             </Link>
           </div>

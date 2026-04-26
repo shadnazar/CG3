@@ -520,10 +520,10 @@ function AdminProducts() {
               <ImageManager images={editSettings.bundle_hero_image || ''} onChange={(url) => setEditSettings({...editSettings, bundle_hero_image: url})} label="Bundle Kit Image (Complete Anti-Aging Kit)" single headers={headers} />
 
               {/* NEW: Homepage Feature Banner (replaces 3-product side panel on hero) */}
-              <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3 space-y-2">
+              <div className="rounded-xl border border-green-100 bg-green-50/40 p-3 space-y-2">
                 <div className="flex items-center gap-2">
-                  <ImageIcon size={14} className="text-emerald-700" />
-                  <span className="text-xs font-bold text-emerald-900 tracking-wide">HOMEPAGE FEATURE BANNER (right of "India's #1" section)</span>
+                  <ImageIcon size={14} className="text-green-700" />
+                  <span className="text-xs font-bold text-green-900 tracking-wide">HOMEPAGE FEATURE BANNER (right of "India's #1" section)</span>
                 </div>
                 <ImageManager images={editSettings.homepage_feature_image || ''} onChange={(url) => setEditSettings({...editSettings, homepage_feature_image: url})} label="Landscape Feature Image" single headers={headers} />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

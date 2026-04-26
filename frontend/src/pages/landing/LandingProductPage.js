@@ -327,7 +327,7 @@ function LandingProductPage() {
                   onClick={() => setQuantity(parseInt(qty))}
                   className={`relative p-3 rounded-xl border-2 transition-all ${
                     quantity === parseInt(qty) 
-                      ? 'border-green-500 bg-gradient-to-br from-green-50 to-emerald-50 shadow-md' 
+                      ? 'border-green-500 bg-gradient-to-br from-green-50 to-green-50 shadow-md' 
                       : 'border-gray-200 bg-white hover:border-green-300'
                   }`}
                 >
@@ -519,7 +519,7 @@ function LandingProductPage() {
         </div>
 
         {/* Why #1 */}
-        <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-5">
+        <div className="bg-gradient-to-r from-green-50 to-green-50 rounded-2xl p-5">
           <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
             <Sparkles size={18} className="text-green-500" /> Why {productName} is #1
           </h3>
@@ -550,7 +550,7 @@ function LandingProductPage() {
         {/* Ingredients */}
         <div className="mb-6">
           <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center">
               <Sparkles size={16} className="text-white" />
             </span>
             Powerful Active Ingredients
@@ -560,7 +560,7 @@ function LandingProductPage() {
               { name: '0.3% Retinol', benefit: 'Gold standard for wrinkle reduction', gradient: 'from-purple-500 to-indigo-600', bgGradient: 'from-purple-50 to-indigo-50' },
               { name: 'Hyaluronic Acid', benefit: '72-hour deep hydration', gradient: 'from-blue-500 to-cyan-500', bgGradient: 'from-blue-50 to-cyan-50' },
               { name: '5% Niacinamide', benefit: 'Brightens & evens skin tone', gradient: 'from-amber-500 to-orange-500', bgGradient: 'from-amber-50 to-orange-50' },
-              { name: 'Vitamin E Complex', benefit: 'Protects against damage', gradient: 'from-green-500 to-emerald-500', bgGradient: 'from-green-50 to-emerald-50' },
+              { name: 'Vitamin E Complex', benefit: 'Protects against damage', gradient: 'from-green-500 to-green-500', bgGradient: 'from-green-50 to-green-50' },
             ].map((item, idx) => (
               <div key={idx} className={`relative overflow-hidden rounded-2xl bg-gradient-to-r ${item.bgGradient} border border-gray-100`}>
                 <div className="p-4 flex items-start gap-3">
@@ -625,7 +625,7 @@ function LandingProductPage() {
               { icon: Award, title: 'Award Winning', desc: "India's #1 rated serum", stat: '#1' },
             ].map((item, idx) => (
               <div key={idx} className="flex items-center gap-3 bg-white/15 backdrop-blur p-3 rounded-xl">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center flex-shrink-0 shadow-lg">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center flex-shrink-0 shadow-lg">
                   <item.icon size={20} className="text-white" />
                 </div>
                 <div className="flex-1">

@@ -281,7 +281,7 @@ function LandingPage() {
             { name: '0.3% Retinol', desc: 'Reduces wrinkles', color: 'from-purple-500 to-indigo-500' },
             { name: 'Hyaluronic Acid', desc: 'Deep hydration', color: 'from-blue-500 to-cyan-500' },
             { name: '5% Niacinamide', desc: 'Brightens skin', color: 'from-amber-500 to-orange-500' },
-            { name: 'Vitamin E', desc: 'Protects skin', color: 'from-green-500 to-emerald-500' },
+            { name: 'Vitamin E', desc: 'Protects skin', color: 'from-green-500 to-green-500' },
           ].map((item, idx) => (
             <div key={idx} className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
               <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center mb-3`}>
@@ -328,7 +328,7 @@ function LandingPage() {
       </section>
 
       {/* Final CTA Section */}
-      <section className="px-5 py-10 bg-gradient-to-r from-green-500 to-emerald-600 text-white">
+      <section className="px-5 py-10 bg-gradient-to-r from-green-500 to-green-600 text-white">
         <div className="max-w-md mx-auto text-center">
           <h2 className="text-2xl font-bold mb-4">Ready to Transform Your Skin?</h2>
           <p className="text-green-100 mb-6">Join thousands who've already started their anti-aging journey</p>

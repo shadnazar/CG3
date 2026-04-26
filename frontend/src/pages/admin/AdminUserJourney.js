@@ -371,7 +371,7 @@ function AdminUserJourney() {
                   <p className="text-2xl font-bold text-gray-900">{stats.address_entered}</p>
                 </div>
                 {/* Purchased/Conversions Card - NEW */}
-                <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border border-green-200" data-testid="stat-purchased">
+                <div className="bg-gradient-to-br from-green-50 to-green-50 rounded-xl p-4 border border-green-200" data-testid="stat-purchased">
                   <div className="flex items-center gap-2 mb-2">
                     <CreditCard className="w-5 h-5 text-green-600" />
                     <span className="text-xs text-green-700 font-medium">Purchased</span>

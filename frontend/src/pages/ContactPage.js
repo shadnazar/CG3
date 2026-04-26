@@ -248,7 +248,7 @@ function ContactPage() {
         </div>
 
         {/* FAQ Quick Links */}
-        <div className="mt-8 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-6 border border-green-200">
+        <div className="mt-8 bg-gradient-to-r from-green-50 to-green-50 rounded-2xl p-6 border border-green-200">
           <h3 className="font-semibold text-gray-900 mb-3">Looking for quick answers?</h3>
           <div className="flex flex-wrap gap-2">
             <Link to="/shipping-policy" className="px-4 py-2 bg-white rounded-full text-sm text-gray-700 hover:bg-green-100 transition-colors border border-gray-200">

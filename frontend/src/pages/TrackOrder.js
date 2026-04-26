@@ -90,7 +90,7 @@ function TrackOrder() {
         {/* Track Form */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
           <div className="text-center mb-6">
-            <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
               <Package className="w-8 h-8 text-white" />
             </div>
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Track Your Order</h2>
@@ -122,7 +122,7 @@ function TrackOrder() {
             <button
               type="submit"
               disabled={loading || phone.length < 10}
-              className="w-full py-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold rounded-xl hover:from-green-600 hover:to-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+              className="w-full py-4 bg-gradient-to-r from-green-500 to-green-500 text-white font-bold rounded-xl hover:from-green-600 hover:to-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -273,7 +273,7 @@ function TrackOrder() {
             </p>
             <Link
               to="/product"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold rounded-xl hover:from-green-600 hover:to-emerald-600"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-green-500 to-green-500 text-white font-bold rounded-xl hover:from-green-600 hover:to-green-600"
             >
               Shop Now
             </Link>

@@ -284,7 +284,7 @@ function BlogList() {
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-green-500 via-emerald-500 to-teal-600 text-white">
+      <div className="bg-gradient-to-br from-green-500 via-green-500 to-teal-600 text-white">
         <div className="max-w-6xl mx-auto px-4 py-12 lg:py-16">
           <div className="text-center">
             <div className="inline-flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full text-sm mb-4">
@@ -387,7 +387,7 @@ function BlogList() {
               data-testid="featured-blog"
             >
               <div className="lg:flex">
-                <div className="lg:w-1/2 h-64 lg:h-80 bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center relative overflow-hidden">
+                <div className="lg:w-1/2 h-64 lg:h-80 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center relative overflow-hidden">
                   {featuredBlog.image_url ? (
                     <img 
                       src={featuredBlog.image_url} 
@@ -511,7 +511,7 @@ function BlogList() {
         )}
 
         {/* CTA Section */}
-        <div className="mt-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl p-8 lg:p-12 text-center text-white">
+        <div className="mt-16 bg-gradient-to-r from-green-500 to-green-600 rounded-3xl p-8 lg:p-12 text-center text-white">
           <h2 className="text-2xl lg:text-3xl font-bold mb-4">
             Ready to Transform Your Skin?
           </h2>

@@ -50,7 +50,7 @@ const ReviewCard = memo(({ review }) => (
   <div className="bg-white border border-gray-100 rounded-xl p-4 shadow-sm">
     <div className="flex items-start justify-between mb-2">
       <div className="flex items-center gap-2">
-        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center text-white font-bold text-sm">
+        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center text-white font-bold text-sm">
           {review.name.charAt(0)}
         </div>
         <div>

@@ -28,7 +28,7 @@ function ShippingPolicyPage() {
           </div>
 
           {/* Free Shipping Banner */}
-          <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-4 mb-6">
+          <div className="bg-gradient-to-r from-green-50 to-green-50 border border-green-200 rounded-xl p-4 mb-6">
             <div className="flex items-center gap-3">
               <CheckCircle className="w-8 h-8 text-green-600 flex-shrink-0" />
               <div>
