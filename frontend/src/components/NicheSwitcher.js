@@ -28,10 +28,10 @@ export default function NicheSwitcher() {
 
   return (
     <section
-      className="bg-gradient-to-r from-stone-50 via-white to-stone-50 border-b border-stone-200/70 py-2.5 sm:py-3 sticky top-0 z-40 backdrop-blur-md bg-white/85"
+      className="bg-white border-b border-stone-200/80 sticky top-0 z-40 shadow-[0_1px_0_rgba(0,0,0,0.02)]"
       data-testid="niche-switcher"
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5">
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {niches.map(n => {
             const active = isActive(n.route);
@@ -40,23 +40,27 @@ export default function NicheSwitcher() {
                 key={n.slug}
                 to={n.route}
                 data-testid={`niche-pill-${n.slug}`}
-                className={`group relative flex items-center justify-center gap-2 px-2 sm:px-4 py-2.5 sm:py-3 rounded-2xl font-bold text-xs sm:text-sm tracking-tight transition-all overflow-hidden ${
-                  active ? 'shadow-lg shadow-black/10 scale-[1.02]' : 'bg-white ring-1 ring-stone-200 hover:ring-stone-300 hover:-translate-y-0.5'
+                className={`group relative flex items-center justify-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-bold transition-all overflow-hidden ${
+                  active ? 'shadow-md shadow-black/5 scale-[1.01]' : 'bg-stone-50 hover:bg-white ring-1 ring-stone-200/60 hover:ring-stone-300/80'
                 }`}
                 style={
                   active
                     ? { background: `linear-gradient(135deg, ${n.accent_from} 0%, ${n.accent_to} 100%)`, color: n.accent_text }
-                    : { color: '#1f2937' }
+                    : { color: '#4b5563' }
                 }
               >
-                {/* glossy stripe on active */}
                 {active && (
-                  <span className="absolute inset-0 opacity-40 pointer-events-none" style={{ backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.6) 0%, transparent 60%)' }} />
+                  <span className="absolute inset-x-0 top-0 h-1/2 opacity-50 pointer-events-none rounded-t-xl" style={{ backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.55) 0%, transparent 100%)' }} />
                 )}
                 <span className="relative text-base sm:text-lg leading-none">{n.icon}</span>
                 <div className="relative flex flex-col items-start leading-tight">
-                  <span className="font-black text-[11px] sm:text-sm">{n.name.split(' &')[0]}</span>
-                  <span className={`text-[9px] sm:text-[10px] font-medium hidden sm:block ${active ? '' : 'text-gray-400'}`} style={active ? { color: n.accent_text, opacity: 0.7 } : {}}>
+                  <span className={`font-black tracking-tight text-[12px] sm:text-[13px] md:text-sm whitespace-nowrap ${active ? '' : ''}`}>
+                    {n.name.replace('& ', '& ')}
+                  </span>
+                  <span
+                    className={`text-[9px] sm:text-[10px] font-medium hidden md:block whitespace-nowrap ${active ? '' : 'text-gray-400'}`}
+                    style={active ? { color: n.accent_text, opacity: 0.7 } : {}}
+                  >
                     {n.tagline}
                   </span>
                 </div>

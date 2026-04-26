@@ -1,73 +1,61 @@
 # Celesta Glow PRD
 
-## Latest Update: April 26, 2026 (Three-Niche dashboard restructure)
+## Latest Update: April 26, 2026 (Flipkart-Minutes-grade niche redesign)
 
-### Brand colour
-- `#22c55e` (Tailwind `green-500`) confirmed from celestaglow.com.
+### Three-Niche Structure (Flipkart-Minutes clean)
+Top sticky 3-pill switcher above brand bar — refined, premium, niche-color active state.
+1. **Anti-Aging** (`/`) — flagship Celesta Glow brand line.
+2. **Skincare** (`/skincare`) — cyan-themed: Hero → Circular Concern Strip (8 brand-coloured rings) → Trust strip → Bestsellers grid → Skin Analysis CTA.
+3. **Cosmetics & Makeup** (`/cosmetics`) — rose-themed: Editorial 3-image hero → Circular Category Strip (Lipstick / Eye / Brow / Face) → Trust strip → Bestsellers grid → Complete-the-Look CTA.
 
-### Three-niche structure (Flipkart-style 3-pill switcher)
-The site now has 3 top-level niches, switched via a sticky 3-pill bar above the brand bar:
-1. **Anti-Aging** (`/`) — flagship Celesta Glow brand line (5 anti-aging products + Complete Kit + brand story).
-2. **Skincare** (`/skincare`) — broader skincare niche home: hero, Bestsellers strip, Shop by Concern grid, Shop by Category, "free skin analysis" CTA.
-3. **Cosmetics & Makeup** (`/cosmetics`) — makeup niche home: editorial hero, "The Makeup Edit" 4 sub-category tiles (Lipstick · Eye · Brow · Face), Bestsellers, Complete-the-Look CTA.
+### Drill-in Flow
+- `/skincare` → tap Anti-Aging concern circle → `/concern/anti-aging` shows concern hero + **circular Category strip** (Serums / Moisturizers / Sunscreens / Eye Care for that concern) → tap → `/category/:slug` for product list.
+- `/cosmetics` → tap Lipstick circle → `/category/lipstick` directly to products.
+- All product grids use the trust-rich `<ProductCard>` (flex `h-full` for consistent heights across responsive breakpoints).
 
-### Backend additions
-- New collection `niches` with 3 entries (anti-aging / skincare / cosmetics) with accent colors + routes.
-- Added `niche` field on every product. 5 products tagged anti-aging, 5 skincare, 7 cosmetics. Categories now 10 total (5 skincare + 5 cosmetics including new sub-cats: lipstick, eye-makeup, brow, face-makeup).
-- 4 new sample makeup products: Matte Velvet Lipstick, Liquid Eyeliner, Volume Boost Mascara, Cream Blush Stick.
-- API: `GET /api/niches`, `GET /api/products?niche=&category=&concern=`.
-- Idempotent seed upserts new categories/concerns/products on every restart without resetting existing.
+### Components
+- `components/CircularCategoryStrip.js` — Flipkart-Minutes-style horizontal-scroll strip with hover arrow nav, gradient ring on each circle, image inside, brand-colored ring on hover, snap scroll, mobile 4-up grid.
+- `components/NicheSwitcher.js` — refined 3-pill bar (smaller, less padding, more premium).
+- `components/ConcernCategoryHub.js` — `ShopByConcern`/`ShopByCategory` legacy exports kept for compatibility but no longer used on niche homes.
+- `pages/SkincareHome.js`, `pages/CosmeticsHome.js` — clean 5-section structure.
+- `pages/ConcernCategoryPage.js` — concern mode shows category circles first; category mode shows product list.
+- `pages/ConcernCategoryPage.js` exports reusable `<ProductCard>` with locked title min-height + responsive padding/typography (mobile/tablet/desktop).
 
-### Frontend additions
-- `components/NicheSwitcher.js` — sticky-feel 3-pill bar (active pill uses niche accent gradient + tagline).
-- `pages/SkincareHome.js` — cyan-themed niche home.
-- `pages/CosmeticsHome.js` — rose-pink themed niche home with editorial 3-image hero collage.
-- `components/ConcernCategoryHub.js` — `ShopByConcern`, `ShopByCategory` exported sections (used inside SkincareHome).
-- `pages/ConcernCategoryPage.js` — shared component for `/concern/:slug` and `/category/:slug` (sub-category filter chips on concern pages, exports reusable `ProductCard`).
-- New routes: `/skincare`, `/cosmetics`, `/concern/:slug`, `/category/:slug`.
-- `PublicLayout.js` mounts `<NicheSwitcher />` above `<main>` so all 3 niches share it.
+### Product Card alignment fixes
+- `flex flex-col h-full` so all cards in a row match height
+- Locked min-heights: title = 36/40px, ratings = single line, price = baseline-aligned
+- Responsive type ramp: text-[13px] sm:text-[15px], buttons 2.5/3 padding scaling
+- Trust footer in 3-col grid for symmetric icon alignment
 
-### Admin updates
-- Sidebar link **Concerns & Categories** → `/admin/concerns` (tabbed UI for both, color-picker accent gradient editor for concerns, group dropdown for categories).
-- AdminProducts edit form: **Niche dropdown** (Anti-Aging / Skincare / Cosmetics), **Category dropdown**, **multi-select Concern chips**.
+### Backend (unchanged from previous step)
+- Collections: `niches`, `concerns`, `categories`, `products` with `niche`, `concerns[]`, `category` fields.
+- 17 products: 5 anti-aging + 5 skincare + 7 cosmetics (Matte Velvet Lipstick, Liquid Eyeliner, Volume Boost Mascara, Cream Blush Stick + 3 originals).
+- 10 categories (5 skincare + 5 cosmetics: cosmetics-makeup parent + lipstick + eye-makeup + brow + face-makeup).
+- API: `GET /api/niches`, `GET /api/concerns(/:slug)`, `GET /api/categories(/:slug)`, `GET /api/products?niche=&category=&concern=`.
+- Idempotent upsert seed.
 
-### Trust-rich product card (used on Shop, Concern, Category, niche-home pages)
-- Status ribbon (#1 Bestseller / Coming Soon / Dermatologist Tested)
-- Discount + Hot chips, wishlist heart
-- Hover zoom + green radial glow
-- Rating row + score + review count
-- Bold price + green SAVE ₹X
-- WELCOME50 coupon banner
-- Live "viewing" + animated stock progress bar + "X+ sold this week"
-- Gradient green CTA with arrow micro-animation
-- Trust footer (Free ship · 30-day · COD)
-
-### Combo deal cards (Shop page)
-- Image-led split layout (image | details)
-- Badges + savings ribbon + 4.9★ rating + 5k+ kits sold
-- Mini product pills showing what's inside
-- Big bold price + "ADD KIT" gradient CTA
+### Admin (unchanged)
+- `/admin/concerns` page with Concerns + Categories tabs and modal editor with color picker + image preview.
+- Product edit form: Niche dropdown + Category dropdown + multi-select Concern chips.
 
 ## Pending / Backlog
 
 ### P1
 - Apply trust-card pattern to ProductDetailPage hero
-- Mobile bottom-nav (Home / Categories / Account / Cart) — Flipkart-style
-- Replace placeholder Unsplash photos with real packaging shots
-- Currently `/` (Anti-Aging niche) shows full catalog products in its bestsellers — could filter to niche=anti-aging only
+- Filter `/` Anti-Aging home strictly to niche=anti-aging products in its own bestseller strip
+- Real packaging photography for the 17 products (current images are Unsplash placeholders that occasionally include their own watermark text — replace via Admin → Products)
+- Mobile bottom nav (Home / Shop / Categories / Account / Cart)
 
 ### P2
 - Order Success page Meta Pixel + Google Ads conversion ID wiring
 - Multi-product email confirmation template
-- Polish About page, Blog page, Skin Analysis flow
 
 ### P3 — Growth
 - Personalized "For You" home strip (last-viewed concerns from localStorage)
-- Customer referral program (₹50/referral)
+- Customer referral program
 - Wishlist persistence
 - Stock-out / Waitlist signup
-- Subscribe & Save (monthly auto-reorder)
-- Customer video testimonials
+- Subscribe & Save monthly auto-reorder
 
 ## Credentials
 - Admin: password `celestaglow2024` at `/admin`
@@ -76,9 +64,8 @@ The site now has 3 top-level niches, switched via a sticky 3-pill bar above the 
 ## Architecture
 - React + FastAPI + MongoDB
 - Brand color: `#22c55e` (Tailwind green-500)
-- Collections: `products` (extended with `niche`, `concerns[]`, `category`), `concerns`, `categories`, `niches`, `combos`, `coupons`, etc.
-- Idempotent seed runs on startup (`concerns_seed.run_concerns_seed`)
+- Niche accents: anti-aging mint-green, skincare cyan, cosmetics rose-pink
 
 ## Mocked / placeholder
 - Razorpay test keys, SMTP credentials, Delhivery, WhatsApp, Emergent LLM key all use dummy values.
-- Sample product images are Unsplash placeholders.
+- Sample product/concern/category images are Unsplash placeholders.
